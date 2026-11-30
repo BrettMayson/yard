@@ -7,11 +7,15 @@
 # Usage: ./build-extension.sh [windows|linux|all]   (default: all)
 #
 # Needs: rustup with the x86_64-pc-windows-gnu target, mingw-w64-gcc, and CMake (libopus is
-# compiled in).
+# compiled in). Linux also needs cargo-zigbuild and zig (cargo install cargo-zigbuild;
+# pip install --user ziglang): the .so is linked against an old glibc (LINUX_GLIBC) so it loads
+# on older server distros, not against this machine's.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 target="${1:-all}"
+# Oldest glibc the Linux server extension supports (Debian 10, Ubuntu 18.10, RHEL 8).
+LINUX_GLIBC="2.28"
 
 need() {
     command -v "$1" >/dev/null 2>&1 || { echo "error: $1 not found. $2" >&2; exit 1; }
@@ -32,10 +36,12 @@ build_windows() {
 }
 
 build_linux() {
-    echo "==> Building yard_x64.so (Linux server)"
-    (cd "$root/rust" && cargo build --release -p acre2_ext \
+    need cargo-zigbuild "Install it with: cargo install cargo-zigbuild (and zig: pip install --user ziglang)"
+    echo "==> Building yard_x64.so (Linux server, glibc $LINUX_GLIBC)"
+    (cd "$root/rust" && cargo zigbuild --release -p acre2_ext \
+        --target "x86_64-unknown-linux-gnu.$LINUX_GLIBC" \
         --no-default-features --features acre2_voice_codec/bundled)
-    cp "$root/rust/target/release/libyard.so" "$root/yard_x64.so"
+    cp "$root/rust/target/x86_64-unknown-linux-gnu/release/libyard.so" "$root/yard_x64.so"
 }
 
 case "$target" in

@@ -8,6 +8,7 @@ YARD has one extension, `yard_x64.dll` (`yard_x64.so` for Linux dedicated server
 - [CMake](https://cmake.org/), to build the bundled Opus codec for release builds
 - Windows: the Visual Studio C++ build tools (MSVC)
 - Linux: ALSA headers (`libasound2-dev`) for the client build
+- Linux server releases: [cargo-zigbuild](https://github.com/rust-cross/cargo-zigbuild) and [Zig](https://ziglang.org) (`cargo install cargo-zigbuild`, `pip install --user ziglang`)
 
 ## Build
 
@@ -18,11 +19,14 @@ From the `rust/` folder:
 ```sh
 # Windows: the extension, and the wav2b64 tool shipped in extras/
 cargo build --release -p acre2_ext -p acre2_tools --features acre2_voice_codec/bundled
-# Linux dedicated server (no audio devices)
-cargo build --release -p acre2_ext --no-default-features --features acre2_voice_codec/bundled
+# Linux dedicated server (no audio devices), linked against glibc 2.28
+cargo zigbuild --release -p acre2_ext --target x86_64-unknown-linux-gnu.2.28 --no-default-features --features acre2_voice_codec/bundled
 ```
 
-Copy `target/release/yard.dll` to the repository root as `yard_x64.dll` (or `libyard.so` as `yard_x64.so`), and `wav2b64.exe` to `extras/`.
+Copy `target/release/yard.dll` to the repository root as `yard_x64.dll` (or `target/x86_64-unknown-linux-gnu/release/libyard.so` as `yard_x64.so`), and `wav2b64.exe` to `extras/`.
+
+> [!WARNING]
+> Don't ship a Linux `.so` built with plain `cargo build`: it needs the build machine's glibc, and Arma servers on older distros can't load it (`Call extension 'yard' could not be loaded:` with no reason). Check with `objdump -T yard_x64.so | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1`, which should print `GLIBC_2.28`.
 
 ## Tests
 

@@ -6,6 +6,12 @@ All notable changes to YARD are documented in this file. The format is based on 
 
 ## [Unreleased]
 
+## [3.0.2] - 2026-11-30
+
+### Fixed
+
+- Linux dedicated servers on older distros (glibc before 2.43) couldn't load the extension (`Call extension 'yard' could not be loaded:`). It now needs glibc 2.28 or newer.
+
 ## [3.0.1] - 2026-11-29
 
 ### Fixed
