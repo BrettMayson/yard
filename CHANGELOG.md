@@ -6,6 +6,13 @@ All notable changes to YARD are documented in this file. The format is based on 
 
 ## [Unreleased]
 
+## [3.0.3] - 2026-11-30
+
+### Fixed
+
+- Radio transmissions couldn't be heard: every signal calculation failed (`Extension call signal:process … failed (312)`) because the omnidirectional radios setting reached the extension as a number. The signal map debug tool failed the same way.
+- A script error (`Reserved variable in expression`, `fnc_remoteStartSpeaking.sqf`) whenever another player started speaking directly instead of on a radio.
+
 ## [3.0.2] - 2026-11-30
 
 ### Fixed

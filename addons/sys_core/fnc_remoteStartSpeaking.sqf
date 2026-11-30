@@ -152,7 +152,10 @@ private _result = false;
             };
             TRACE_1("REMOVING FROM RADIO MICS LIST",GVAR(keyedMicRadios));
             REM(GVAR(keyedMicRadios),_unit);
-            HASH_REM(GVAR(keyedRadioIds),_radioId);
+            // Non-radio speech has no radio ID (""), which isn't a valid variable name.
+            if (_radioId != "") then {
+                HASH_REM(GVAR(keyedRadioIds),_radioId);
+            };
         };
     } else {
         TRACE_3("MUTED:",_unit,_isMuted,_netId);

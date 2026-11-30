@@ -16,12 +16,30 @@ use std::{
 };
 
 use acre2_signal::{Engine, Model, Request, Vec3, signal_map};
-use arma_rs::{Context, Group, Value};
+use arma_rs::{Context, FromArma, FromArmaError, Group, Value};
 
 /// `ExtensionCallback` name for signal results.
 pub const CALLBACK: &str = "YARD_SIGNAL";
 
 static ENGINE: LazyLock<Engine> = LazyLock::new(Engine::default);
+
+/// A flag SQF passes as a boolean or a number: `acre_sys_signal_omnidirectionalRadios` is
+/// `0`/`1`, as in ACRE2, and missions may set it either way. A plain `bool` argument only
+/// parses `true`/`false`, so a number failed the whole call (return code 3x).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct Flag(bool);
+
+impl FromArma for Flag {
+    fn from_arma(s: String) -> Result<Self, FromArmaError> {
+        match Value::from_arma(s)? {
+            Value::Boolean(b) => Ok(Self(b)),
+            Value::Number(n) => Ok(Self(n != 0.0)),
+            v => Err(FromArmaError::InvalidPrimitive(format!(
+                "expected a boolean or number, got {v}"
+            ))),
+        }
+    }
+}
 
 type Job = Box<dyn FnOnce() + Send>;
 
@@ -102,7 +120,7 @@ fn process(
     frequency: f32,
     power: f32,
     scale: f32,
-    omnidirectional: bool,
+    Flag(omnidirectional): Flag,
 ) {
     let request = Request {
         model: Model::from_index(model),
@@ -158,7 +176,7 @@ fn map(
     power: f32,
     lower_sensitivity: f32,
     upper_sensitivity: f32,
-    omnidirectional: bool,
+    Flag(omnidirectional): Flag,
 ) {
     let area = signal_map::Area {
         start: start.into(),
@@ -326,7 +344,8 @@ mod tests {
                 "150".into(),
                 "5000".into(),
                 "1".into(),
-                "false".into(),
+                // What SQF sends: `acre_sys_signal_omnidirectionalRadios` is a number.
+                "0".into(),
             ]
         };
         let (_, code) = ext.call("signal:process", Some(process(7, 2)));
@@ -362,6 +381,17 @@ mod tests {
         assert_eq!(code, 0);
         assert_eq!(wait(&ext, "process"), "[9,[]]");
         std::fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn flag_accepts_booleans_and_numbers() {
+        use arma_rs::FromArma;
+        let parse = |s: &str| super::Flag::from_arma(s.to_string()).map(|f| f.0);
+        assert_eq!(parse("true").ok(), Some(true));
+        assert_eq!(parse("false").ok(), Some(false));
+        assert_eq!(parse("1").ok(), Some(true));
+        assert_eq!(parse("0").ok(), Some(false));
+        assert!(parse("\"yes\"").is_err());
     }
 
     fn ext() -> arma_rs::Extension {
