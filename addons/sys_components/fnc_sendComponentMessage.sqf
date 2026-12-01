@@ -31,13 +31,14 @@ if (!isNil "_parentComponentData") then {
             private _childComponentId = _parentConnectedComponentData select 0;
             private _childComponentData = HASH_GET(EGVAR(sys_data,radioData),_childComponentId);
             if (!isNil "_childComponentData") then {
-                private _childConnectorData = HASH_GET(_parentComponentData,"acre_radioConnectionData");
+                // The child's connector that links back to this parent connector: [componentId, connector, attributes]
+                private _childConnectorData = HASH_GET(_childComponentData,"acre_radioConnectionData");
                 private _childConnector = -1;
-                {
-                    if ((_x select 0) == _parentComponentId && {(_x select 1) == _parentConnector}) exitWith {
-                        _childConnector = _forEachIndex;
+                if (!isNil "_childConnectorData") then {
+                    _childConnector = _childConnectorData findIf {
+                        !isNil "_x" && {(_x select 0) == _parentComponentId} && {(_x select 1) == _parentConnector}
                     };
-                } forEach _childComponentData;
+                };
                 if (_childConnector != -1) then {
                     [_childComponentId, "handleComponentMessage", [_childConnector, _message, _parentComponentId, _parentConnector]] call EFUNC(sys_data,dataEvent);
                     _return = true;
