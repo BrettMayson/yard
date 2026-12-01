@@ -40,15 +40,13 @@ DFUNC(doFrequencyButton) = {
     private _value = ["frequency", _floatValue] call FUNC(formatChannelValue);
 
     private _number = parseNumber (_event select 0);
-    private _key = _event select 0;
 
     TRACE_1("",_number);
     if (_number > -1 && _number < 10) then {
 
         private _arr = toArray _value;
-        private _character = _arr select _editIndex;
 
-        _character = ( toArray ((GVAR(NumpadMap_frequency) select _number) select 0) select 0);
+        private _character = ( toArray ((GVAR(NumpadMap_frequency) select _number) select 0) select 0);
         TRACE_3("Values",_character,_number,_arr);
 
         _arr set[_editIndex, _character];

@@ -24,7 +24,6 @@ TRACE_1("Render",_display);
 //private _channelKnobPosition = GET_STATE("channelKnobPosition");
 private _mainKnobPosition = GET_STATE("mainKnobPosition");
 private _functionKnobPosition = GET_STATE("functionKnobPosition");
-private _manualChannelSelection = GET_STATE("manualChannelSelection");
 private _channelStepPosition = GET_STATE("channelSpacingKnobPosition");
 private _volumeKnobPosition = GET_STATE("volumeKnobPosition");
 private _kHzKnobPosition = GET_STATE("kHzKnobPosition");

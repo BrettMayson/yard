@@ -64,7 +64,6 @@ DFUNC(renderMenu_List) = {
 
         // Set our page based on the current selection index
         private _currentSelection = GET_STATE_DEF("menuSelection",0);
-        private _pageCount = floor ((count MENU_SUBMENUS(_menu)) / MAX_MENU_ITEMS_PER_PAGE)+1;
 
         if (_currentSelection >= MAX_MENU_ITEMS_PER_PAGE) then {
             _currentPage = (_currentSelection+MAX_MENU_ITEMS_PER_PAGE) / MAX_MENU_ITEMS_PER_PAGE;
@@ -74,7 +73,7 @@ DFUNC(renderMenu_List) = {
             _currentPage = 1;
             _currentSelectionIndex = _currentSelection;
         };
-        TRACE_5("Page index",MAX_MENU_ITEMS_PER_PAGE,_pageCount,_currentSelection,_currentPage,_currentSelectionIndex);
+        TRACE_4("Page index",MAX_MENU_ITEMS_PER_PAGE,_currentSelection,_currentPage,_currentSelectionIndex);
 
         // Render the current menus
         private _firstDisplayRow = "";

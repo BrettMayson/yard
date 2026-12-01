@@ -30,7 +30,6 @@ DFUNC(onButtonPress_Display) = {
             #endif
 
             private _channelNumber = ["getCurrentChannel"] call GUI_DATA_EVENT;
-            private _channels = GET_STATE("channels");
             if (_channelNumber < 98) then {
                 _channelNumber = _channelNumber + 1;
             } else {
@@ -55,7 +54,6 @@ DFUNC(onButtonPress_Display) = {
             #endif
 
             private _channelNumber = ["getCurrentChannel"] call GUI_DATA_EVENT;
-            private _channels = GET_STATE("channels");
             if (_channelNumber > 0) then {
                 _channelNumber = _channelNumber - 1;
             } else {
@@ -110,7 +108,6 @@ DFUNC(renderMenu_Display) = {
 
     TRACE_1("renderMenu_Display",_this);
     params ["_menu"]; // the menu to render is passed
-    private _displaySet = MENU_SUBMENUS(_menu);
 
 
     private _currentSelection = GET_STATE_DEF("menuSelection",0);

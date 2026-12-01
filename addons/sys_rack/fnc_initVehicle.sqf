@@ -38,7 +38,7 @@ if (!_initialized) then {
     {
         private _componentName = getText (_x >> "componentName");
 
-        private ["_componentName", "_components", "_mountedRadio"];
+        private ["_components", "_mountedRadio"];
         if (!isNil "_toRack" && {_componentName == _fromRack}) then {
             private _toRackConfig = configFile >> "CfgAcreRacks" >> _toRack;
             _componentName = _toRack;

@@ -16,7 +16,6 @@
  * Public: No
  */
 
-private _button = GET_STATE("pressedButton");
 private _iconcontrol = 99901;
 private _display = uiNamespace getVariable [QGVAR(currentDisplay), displayNull];
 if (!isNull _display) then {

@@ -22,8 +22,6 @@ _params params ["_radio","_connectorIndex"];
 private _actions = [];
 private _connectedComponents = [_radio] call EFUNC(sys_components,getAllConnectedComponents);
 
-private _componentClass = configFile >> "CfgAcreComponents" >> BASE_CLASS_CONFIG(_radio);
-private _connectors = getArray (_componentClass >> "connectors");
 
 private _connectorData = _connectedComponents select _connectorIndex;
 

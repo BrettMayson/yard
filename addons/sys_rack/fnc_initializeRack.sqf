@@ -41,7 +41,6 @@ if (isServer && {count _defaultComponents > 0}) then {
     {
         _x params ["_displayName", "_connectorType"];
         private _connectorData = _connectedComponents select _forEachIndex;
-        private _icon = "";
 
         if (!isNil "_connectorData") then { // Comomponent attached.
             _usedConnectors pushBack [_forEachIndex, _connectorType];

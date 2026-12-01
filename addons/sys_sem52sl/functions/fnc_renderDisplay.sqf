@@ -172,14 +172,12 @@ if (GVAR(booting)) exitWith {
 
 
 private _channelKnobPosition = GET_STATE("channelKnobPosition");
-private _isOn = GET_STATE("radioOn");
 
 // Can't use CBA_fnc_formatNumber due to precision error - This will simply format a number into usable array.
 private _fnc_formatNumber = {
     params ["_in"];
-    private _numbers = [];
 
-    _numbers = [floor ((_in mod 100)/10), floor (_in mod 10)];
+    private _numbers = [floor ((_in mod 100)/10), floor (_in mod 10)];
 
     _in = round ((_in - (floor _in)) * 1000); // bypass floating point issues
     _numbers + [floor ((_in mod 1000)/100),floor ((_in mod 100)/10), floor (_in mod 10)];

@@ -42,7 +42,6 @@ if (_knobPosition != _newKnobPosition) then {
         };
 
         default {
-            private _isOn = ["getState", "radioOn"] call GUI_DATA_EVENT;
 
             [GVAR(currentRadioId), "setOnOffState", 1] call EFUNC(sys_data,dataEvent);
 

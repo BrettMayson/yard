@@ -22,7 +22,6 @@ private _return = false;
 private _baseClass = [_parentComponentId] call EFUNC(sys_radio,getRadioBaseClassname);
 if (_baseClass == "") then {_baseClass = getText (configFile >> "CfgVehicles" >> _parentComponentId >> "acre_baseClass");};
 
-private _parentComponentClass = configFile >> "CfgAcreComponents" >> _baseClass;
 
 private _parentComponentData = HASH_GET(EGVAR(sys_data,radioData),_parentComponentId);
 if (!isNil "_parentComponentData") then {

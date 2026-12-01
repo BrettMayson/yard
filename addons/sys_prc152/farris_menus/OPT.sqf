@@ -25,7 +25,6 @@ GVAR(OptRadioOptions) = ["RADIO_OPTIONS", "RADIO OPTIONS", "OPT-RADIO",
                     //diag_log text format["save!"];
                     // If its RX only, zero out the TX frequency and
                     // Skip the rest of the menus
-                    private _menu = _this select 0;
                     private _value = SCRATCH_GET_DEF(GVAR(currentRadioId),"opt_radio_speaker","OFF");
                     if (_value == "ON") then {
                         //diag_log text format["ON!!!!!!!"];

@@ -20,7 +20,6 @@ disableSerialization;
 params ["_display"];
 
 
-private _channelKnobPosition = GET_STATE("channelKnobPosition");
 private _volumeKnobPosition = GET_STATE("volumeKnobPosition");
 
 // Volume knob

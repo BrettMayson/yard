@@ -309,7 +309,6 @@ GVAR(PGM_NORM_LOS) = ["PGM_NORM_LOS", "PGM_NORM_LOS", "",
             [nil, nil],
             {
                 // Set the current channel to the edited preset, and save the so-far-edited values
-                private _channelType = GET_STATE("pgm_preset_type");
                 private _rx = GET_STATE("pgm_rx_freq");
                 private _tx = GET_STATE("pgm_tx_freq");
                 private _rxOnly = SCRATCH_GET(GVAR(currentRadioId),"pgm_rx_only");
@@ -379,7 +378,6 @@ GVAR(PGM_NORM_LOS) = ["PGM_NORM_LOS", "PGM_NORM_LOS", "",
                     ],
                     [
                         {
-                            private _options = MENU_SELECTION_DISPLAYSET(_this) select 0;
                             private _tek = GET_RADIO_VALUE("TEK");
                             SET_STATE("menuSelection",_tek-1);
                         },
@@ -611,8 +609,7 @@ GVAR(PGM_NORM_LOS) = ["PGM_NORM_LOS", "PGM_NORM_LOS", "",
                     SCRATCH_SET(GVAR(currentRadioId),"menuString",_value);
                 },
                 {
-                    private _value = nil;
-                    _value = GET_STATE_DEF("pgm_name","");
+                    private _value = GET_STATE_DEF("pgm_name","");
                     if (_value != "") then {
                         private _channelNumber = ["getCurrentChannel"] call GUI_DATA_EVENT;
                         private _channels = GET_STATE("channels");

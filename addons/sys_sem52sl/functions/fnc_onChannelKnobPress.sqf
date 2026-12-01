@@ -33,7 +33,6 @@ private _newKnobPosition = ((_knobPosition + _currentDirection) max 0) min 15;
 
 if (_knobPosition != _newKnobPosition) then {
     ["setState", ["channelKnobPosition",_newKnobPosition]] call GUI_DATA_EVENT;
-    private _currentChannel = ["getState", "currentChannel"] call GUI_DATA_EVENT;
 
     switch _newKnobPosition do {
         case 0: { // Off

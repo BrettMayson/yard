@@ -109,7 +109,6 @@ DFUNC(onButtonPress_Display) = {
 DFUNC(renderMenu_Display) = {
     TRACE_1("renderMenu_Display",_this);
     params ["_menu"]; // the menu to render is passed
-    private _displaySet = MENU_SUBMENUS(_menu);
 
 
     private _currentSelection = GET_STATE_DEF("menuSelection",0);

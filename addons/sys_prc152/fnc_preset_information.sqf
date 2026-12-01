@@ -21,8 +21,7 @@ private _presetData = HASH_CREATE;
 private _channels = HASHLIST_CREATELIST(["frequencyTX"]);
 private _usedPresetFrequencies = [];
 for "_i" from 0 to 99 do {
-    private _frequency = 0;
-    _frequency = (950+(_i*2))*0.0625;
+    private _frequency = (950+(_i*2))*0.0625;
     if (!(_frequency in _usedPresetFrequencies)) then {
         private _ok = true;
         {
@@ -67,8 +66,7 @@ _presetData = HASH_CREATE;
 _channels = HASHLIST_CREATELIST(["frequencyTX"]);
 _usedPresetFrequencies = [];
 for "_i" from 0 to 99 do {
-    private _frequency = 0;
-    _frequency = (950+200+(_i*2))*0.0625;
+    private _frequency = (950+200+(_i*2))*0.0625;
     if (!(_frequency in _usedPresetFrequencies)) then {
         private _ok = true;
         {
@@ -113,8 +111,7 @@ _presetData = HASH_CREATE;
 _channels = HASHLIST_CREATELIST(["frequencyTX"]);
 _usedPresetFrequencies = [];
 for "_i" from 0 to 99 do {
-    private _frequency = 0;
-    _frequency = (950+400+(_i*2))*0.0625;
+    private _frequency = (950+400+(_i*2))*0.0625;
     if (!(_frequency in _usedPresetFrequencies)) then {
         private _ok = true;
         {
@@ -159,8 +156,7 @@ _presetData = HASH_CREATE;
 _channels = HASHLIST_CREATELIST(["frequencyTX"]);
 _usedPresetFrequencies = [];
 for "_i" from 0 to 99 do {
-    private _frequency = 0;
-    _frequency = (950+600+(_i*2))*0.0625;
+    private _frequency = (950+600+(_i*2))*0.0625;
     if !(_frequency in _usedPresetFrequencies) then {
         private _ok = true;
         {

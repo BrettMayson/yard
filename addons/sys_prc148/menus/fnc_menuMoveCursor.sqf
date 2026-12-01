@@ -20,8 +20,6 @@ params ["_menu", "_direction"];
 
 private _pageIndex = PAGE_INDEX;
 private _menuIndex = MENU_INDEX;
-private _entryIndex = ENTRY_INDEX;
-private _selectedEntry = SELECTED_ENTRY;
 
 if (_menuIndex + _direction > (count (_menu select _pageIndex))-1 || {_menuIndex + _direction < 0}) then {
     if (_pageIndex + _direction <= ((count _menu)-1) && {_pageIndex + _direction >= 0}) then {

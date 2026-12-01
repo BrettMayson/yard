@@ -75,7 +75,6 @@ _this spawn {
         private _curSide = _x deleteAt 0;
 
         private _sideLanguages = [];
-        private _languageCount = (count _x);
         {
             if ((_languages pushBackUnique _x) != -1) then {
                 [_x, _x] call FUNC(babelAddLanguageType);

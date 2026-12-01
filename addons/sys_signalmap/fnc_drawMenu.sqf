@@ -248,7 +248,6 @@ with uiNamespace do {
     CTRL(GVAR(rxAreaList),"RscCombo");
 
     GVAR(rxAreaList) ctrlSetPosition [0.05, 0.055*11, 0.3, 0.045];
-    _components = configFile >> "CfgAcreComponents";
     private _i = 0;
     {
         GVAR(rxAreaList) lbAdd format["%1: %2", _forEachIndex + 1, (_x select 0)];

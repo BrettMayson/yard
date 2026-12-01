@@ -39,15 +39,13 @@ DFUNC(doNumberButton) = {
     private _value = [_numberValue, (MENU_SELECTION_DISPLAYSET(_menu) select 2)] call CBA_fnc_formatNumber;
 
     private _number = parseNumber (_event select 0);
-    private _key = _event select 0;
 
     TRACE_5("",_number,_numberValue,_value,_editDigits,_editIndex);
     if (_number > -1 && _number < 10) then {
 
         private _arr = toArray _value;
-        private _character = _arr select _editIndex;
 
-        _character = ( toArray ((GVAR(NumpadMap_Number) select _number) select 0) select 0);
+        private _character = ( toArray ((GVAR(NumpadMap_Number) select _number) select 0) select 0);
         TRACE_3("Values",_character,_number,_arr);
 
         _arr set[_editIndex, _character];

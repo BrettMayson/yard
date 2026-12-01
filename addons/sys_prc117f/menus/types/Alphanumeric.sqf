@@ -36,7 +36,6 @@ DFUNC(doAlphanumericButton) = {
 
     private _editButtonPress = SCRATCH_GET_DEF(GVAR(currentRadioId),"menuAlphaCursorPress",0);
 
-    private _editDigits = (MENU_SELECTION_DISPLAYSET(_menu) select 0);
     private _value = SCRATCH_GET_DEF(GVAR(currentRadioId),"menuString","");
 
     private _number = parseNumber (_event select 0);
@@ -52,9 +51,8 @@ DFUNC(doAlphanumericButton) = {
     if (_number > -1 && _number < 10) then {
 
         private _arr = toArray _value;
-        private _character = _arr select _editIndex;
 
-        _character = ( toArray ((GVAR(NumpadMap) select _number) select _editButtonPress) select 0);
+        private _character = ( toArray ((GVAR(NumpadMap) select _number) select _editButtonPress) select 0);
         TRACE_4("Values",_character,_number,_editButtonPress,_arr);
 
         _arr set[_editIndex, _character];
@@ -84,7 +82,6 @@ DFUNC(doAlphanumericButton) = {
 DFUNC(onButtonPress_Alphanumeric) = {
     params ["_menu", "_event"];
 
-    private _value = SCRATCH_GET_DEF(GVAR(currentRadioId),"menuString","");
 
     TRACE_1("!!!!!!!!!!!!!!!!!!!!!!!!!",(_event select 0));
     switch (_event select 0) do {

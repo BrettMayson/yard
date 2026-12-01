@@ -22,8 +22,7 @@ private _channels = HASHLIST_CREATELIST(["power"]);
 
 for "_i" from 0 to 31 do {
     private _channel = HASHLIST_CREATEHASH(_channels);
-    private _frequency = 0;
-    _frequency = (950+(_i*2))*0.0625;
+    private _frequency = (950+(_i*2))*0.0625;
     if (!(_frequency in _usedPresetFrequencies)) then {
         private _ok = true;
         {
@@ -81,8 +80,7 @@ _channels = HASHLIST_CREATELIST(["power"]);
 
 for "_i" from 0 to 31 do {
     private _channel = HASHLIST_CREATEHASH(_channels);
-    private _frequency = 0;
-    _frequency = (950+200+(_i*2))*0.0625;
+    private _frequency = (950+200+(_i*2))*0.0625;
     if (!(_frequency in _usedPresetFrequencies)) then {
         private _ok = true;
         {
@@ -140,8 +138,7 @@ _channels = HASHLIST_CREATELIST(["power"]);
 
 for "_i" from 0 to 31 do {
     private _channel = HASHLIST_CREATEHASH(_channels);
-    private _frequency = 0;
-    _frequency = (950+400+(_i*2))*0.0625;
+    private _frequency = (950+400+(_i*2))*0.0625;
     if (!(_frequency in _usedPresetFrequencies)) then {
         private _ok = true;
         {
@@ -199,8 +196,7 @@ _channels = HASHLIST_CREATELIST(["power"]);
 
 for "_i" from 0 to 31 do {
     private _channel = HASHLIST_CREATEHASH(_channels);
-    private _frequency = 0;
-    _frequency = (950+600+(_i*2))*0.0625;
+    private _frequency = (950+600+(_i*2))*0.0625;
     if (!(_frequency in _usedPresetFrequencies)) then {
         private _ok = true;
         {

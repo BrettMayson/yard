@@ -32,15 +32,6 @@ private _ownSharedRadios = [acre_player] call FUNC(getSharedExternalRadios);
 } forEach _ownSharedRadios;
 
 {
-    private _owner = "";
-    if (_x in ACRE_ACTIVE_EXTERNAL_RADIOS) then {
-        _owner = format [" (%1)", name ([_x] call FUNC(getExternalRadioOwner))];
-    };
-
-    if (_x in _ownSharedRadios) then {
-        _owner = format [" (%1)", name acre_player];
-    };
-
     private _baseRadio = [_x] call EFUNC(api,getBaseRadio);
     private _item = configFile >> "CfgWeapons" >> _baseRadio;
     private _displayName = [_x] call EFUNC(sys_core,getDescriptiveName);

@@ -61,9 +61,8 @@ if ([_vehicle] call FUNC(areVehicleRacksInitialized)) then {
 
         _vehicle setVariable [QEGVAR(sys_rack,initialized), false, true];
 
-        private _success = true;
         WARNING_1("Forcing initialisation of vehicle %1 in order to alter all racks",_vehicle);
-        _success = [_vehicle, _condition] call EFUNC(api,initVehicleRacks);
+        private _success = [_vehicle, _condition] call EFUNC(api,initVehicleRacks);
 
         if (!_success) exitWith {
             WARNING_1("Vehicle %1 failed to initialise",_vehicle);

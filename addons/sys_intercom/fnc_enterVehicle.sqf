@@ -44,7 +44,6 @@ if ((_unit == _vehicle) || {GVAR(intercomPFH) > -1}) then {
 
 if (_unit != _vehicle) then {
     // Save current seat variable
-    private _varName = [_vehicle, _unit] call FUNC(getStationVariableName);
 
     // Save vehicle
     _unit setVariable [QGVAR(intercomVehicle), _vehicle];

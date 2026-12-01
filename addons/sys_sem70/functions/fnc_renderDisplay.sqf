@@ -24,8 +24,6 @@ params ["_display"];
 } forEach [301,302,303,304,305/*,109*/]; // purge.
 
 //private _channelKnobPosition = GET_STATE("channelKnobPosition");
-private _mainKnobPosition = GET_STATE("mainKnobPosition");
-private _functionKnobPosition = GET_STATE("functionKnobPosition");
 private _manualChannelSelection = GET_STATE("manualChannelSelection");
 
 
@@ -105,17 +103,14 @@ private _channel = _channels select _currentChannel;
 // Can't use CBA_fnc_formatNumber due to precision error - This will simply format a number into usable array.
 private _fnc_formatNumber = {
     params ["_in"];
-    private _numbers = [];
 
-    _numbers = [floor ((_in mod 100)/10), floor (_in mod 10)];
+    private _numbers = [floor ((_in mod 100)/10), floor (_in mod 10)];
 
     _in = round ((_in - (floor _in)) * 1000); // bypass floating point issues
     _numbers + [floor ((_in mod 1000)/100),floor ((_in mod 100)/10), floor (_in mod 10)];
 };
 
 if (_manualChannelSelection == 1) then {
-    private _kHzKnobPosition = GET_STATE("kHzKnobPosition");
-    private _MHzKnobPosition = GET_STATE("MHzKnobPosition");
 
     private _freq = HASH_GET(_channel,"frequencyRX");
     private _numbers = [_freq] call _fnc_formatNumber;

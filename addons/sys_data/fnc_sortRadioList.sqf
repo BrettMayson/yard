@@ -18,7 +18,6 @@
 
 params ["_prepend", "_currentRadioList"];
 
-private _sortList = [];
 
 private _toRemove = [];
 private _sortList = _currentRadioList + [];

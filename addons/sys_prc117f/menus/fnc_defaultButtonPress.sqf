@@ -21,8 +21,7 @@ params ["_menu", "_event"];
 private _ret = false;
 
 
-private _display = uiNamespace getVariable [QGVAR(currentDisplay), displayNull];
-TRACE_2("defaultButtonPress",_display,_event);
+TRACE_1("defaultButtonPress",_event);
 switch (_event select 0) do {
     case 'VOLUME_UP': {
         private _volume = GET_STATE("volume");

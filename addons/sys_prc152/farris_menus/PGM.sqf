@@ -123,7 +123,6 @@ GVAR(PGM) = ["PGM", "PGM", "PGM",
         TRACE_1("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",_this);
         // Set the current channel to the edited preset, and save the so-far-edited values
         private _channelNumber = GET_STATE("pgm_preset_number") - 1;
-        private _channelWaveform = GET_STATE("pgm_preset_waveform");
         private _channelDescription = GET_STATE("pgm_description");
         _channelDescription = [_channelDescription] call CBA_fnc_trim;
         ["setCurrentChannel", _channelNumber] call GUI_DATA_EVENT;
@@ -266,7 +265,6 @@ GVAR(PGMChannelMenu) = ["PGM PRESET", "PGM PRESET", "PGM-SYS PRESETS-CFG",
                         {
                             // If its RX only, zero out the TX frequency and
                             // Skip the rest of the menus
-                            private _menu = _this select 0;
                             private _value = SCRATCH_GET_DEF(GVAR(currentRadioId),"pgm_rx_only","NO");
                             if (_value == "YES") then {
                                 //SCRATCH_SET(GVAR(currentRadioId),"pgm_tx_freq",0.0);
@@ -339,7 +337,6 @@ GVAR(PGMChannelMenu) = ["PGM PRESET", "PGM PRESET", "PGM-SYS PRESETS-CFG",
             [nil, nil],
             {
                 // Set the current channel to the edited preset, and save the so-far-edited values
-                private _channelType = GET_STATE("pgm_preset_type");
                 private _rx = GET_STATE("pgm_rx_freq");
                 private _tx = GET_STATE("pgm_tx_freq");
                 private _rxOnly = SCRATCH_GET(GVAR(currentRadioId),"pgm_rx_only");
@@ -410,7 +407,6 @@ GVAR(PGMChannelMenu) = ["PGM PRESET", "PGM PRESET", "PGM-SYS PRESETS-CFG",
                     ],
                     [
                         {
-                            private _options = MENU_SELECTION_DISPLAYSET(_this) select 0;
                             private _tek = GET_RADIO_VALUE("TEK");
                             SET_STATE("menuSelection",_tek-1);
                         },

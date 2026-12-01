@@ -22,10 +22,7 @@ DFUNC(ChannelDisplay_ESC) = {
 
 DFUNC(ChannelDisplay_Render) = {
     params ["_display"];
-    private _group = GET_STATE("groups") select GET_STATE("currentGroup");
-
     private _channelNumber = ["getCurrentChannel"] call GUI_DATA_EVENT;
-    private _groupLabel = _group select 0;
 
     private _channel = HASHLIST_SELECT(GET_STATE("channels"),_channelNumber);
 
@@ -47,10 +44,6 @@ DFUNC(ChannelDisplay_Render) = {
         };
     };
     _pageOne pushBack ["CHANNEL", _channelNumberTxt, BIG_LINE_1, [7, 9], MENU_TYPE_MENU, {}];
-    private _encryption = "PLAIN";
-    if (HASH_GET(_channel,"encryption") == 1) then {
-        _encryption = "SECURE";
-    };
     _pageOne pushBack ["encryption", HASH_GET(_channel,"encryption"),BIG_LINE_1,[12,17],MENU_TYPE_LIST,FUNC(updateChannelData), ["PLAIN", "SECURE"], [0,1]];
     _pageOne pushBack ["label", HASH_GET(_channel,"label"),BIG_LINE_2,[2,8],MENU_TYPE_TEXT,FUNC(updateChannelData)];
     private _powersList = [["0.1 W", "0.5 W", "1.0 W", "3.0 W", "5.0 W"], [100, 500, 1000, 3000, 5000]];

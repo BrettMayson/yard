@@ -21,7 +21,6 @@ params ["_display", "_menu"];
 private _pageIndex = PAGE_INDEX;
 private _menuIndex = MENU_INDEX;
 private _entryIndex = ENTRY_INDEX;
-private _selectedEntry = SELECTED_ENTRY;
 //acre_player sideChat format["_pageIndex: %1, _menuIndex: %2, _entryIndex: %3, _selectedEntry: %4",
                             // _pageIndex,
                             // _menuIndex,

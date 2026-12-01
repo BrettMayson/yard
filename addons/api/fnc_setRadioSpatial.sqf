@@ -26,7 +26,6 @@ if ( !(_radio in ([] call EFUNC(sys_data,getPlayerRadioList))) ) exitWith { fals
 
 if (_side != "LEFT" && _side != "RIGHT" && _side != "CENTER") exitWith { false };
 
-private _spatialReturnValue = false;
-_spatialReturnValue = [(_this select 0), _side] call EFUNC(sys_radio,setRadioSpatial);
+private _spatialReturnValue = [(_this select 0), _side] call EFUNC(sys_radio,setRadioSpatial);
 
 _spatialReturnValue

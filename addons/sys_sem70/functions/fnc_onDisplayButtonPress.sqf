@@ -25,6 +25,6 @@ if (_isOn != 1) exitWith {};
 //GVAR(lastAction) = time;
 GVAR(displayButtonPressed) = true;
 
-private _eh = _control ctrlAddEventHandler ["MouseButtonUp", {GVAR(displayButtonPressed) = false; [MAIN_DISPLAY] call FUNC(render);}];
+_control ctrlAddEventHandler ["MouseButtonUp", {GVAR(displayButtonPressed) = false; [MAIN_DISPLAY] call FUNC(render);}];
 
 [MAIN_DISPLAY] call FUNC(render);

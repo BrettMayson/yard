@@ -193,7 +193,6 @@ GVAR(SQ_NO_DIGITAL) = ["SQ_NO_DIGITAL", "SQ_NO_DIGITAL", "",
         
         
         SCRATCH_SET(GVAR(currentRadioID),"sq_select_analog",nil);
-        _selectAnalogSquelch = 4;
         
         if (_nextMenu != "") exitWith {
             
@@ -251,7 +250,6 @@ GVAR(SQ_SELECT_SQUELCH) = ["SQ_SELECT_SQUELCH", "SQ_SELECT_SQUELCH", "",
         private _channelNumber = ["getCurrentChannel"] call GUI_DATA_EVENT;
         private _channels = GET_STATE("channels");
         private _channel = HASHLIST_SELECT(_channels,_channelNumber);
-        private _squelch = HASH_GET(_channel,"squelch");
 
         switch _selectSquelch do {
             case 'LOW': {_selectSquelch = 1; };

@@ -41,7 +41,6 @@ if !([_radioId] call EFUNC(sys_radio,canUnitReceive)) exitWith { [] };
 
 if (SCRATCH_GET_DEF(_radioId,"PTTDown",false) && {!EGVAR(sys_core,fullDuplex)}) exitWith { [] };
 private _beeped = SCRATCH_GET(_radioId,"hasBeeped");
-private _found = false;
 private _transmissionsChanged = false;
 
 private _lastSignalTime = SCRATCH_GET_DEF(_radioId,"lastSignalTime",diag_tickTime-2);
@@ -127,7 +126,6 @@ if (_transmissionsChanged) then {
     if (HASH_GET(_radioRxData,"mode") == "singleChannel") then {
         private _hearableTransmissions = [];
         private _junkTransmissions = [];
-        private _digital = false;
         {
             private _txId = _x select 1;
             private _radioTxData = [_txId, "getCurrentChannelData"] call EFUNC(sys_data,dataEvent);
@@ -140,7 +138,6 @@ if (_transmissionsChanged) then {
                     ) then {
                         //diag_log text "DIGITAL CRYPTO!";
                         PUSH(_hearableTransmissions,_x);
-                        _digital = true;
                     } else {
                         PUSH(_junkTransmissions,_x);
                     };
