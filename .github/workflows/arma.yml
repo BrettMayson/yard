@@ -5,13 +5,21 @@ on:
     branches:
     - main
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
 
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout the source code
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
     - name: Validate SQF
       run: python3 tools/sqf_validator.py
     - name: Validate Config
@@ -29,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout the source code
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
     - name: Lint (sqflint)
       uses: arma-actions/sqflint@master
       continue-on-error: true # No failure due to many false-positives
@@ -38,7 +46,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout the source code
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
     - name: Setup HEMTT
       uses: arma-actions/hemtt@v1
     - name: Run HEMTT build
@@ -46,8 +54,8 @@ jobs:
     - name: Rename build folder
       run: mv .hemttout/build .hemttout/@yard
     - name: Upload Artifact
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
-        name: yard-${{ github.sha }}
+        name: yard.zip
         path: .hemttout/@*
         include-hidden-files: true # Because .hemttout is a hidden directory

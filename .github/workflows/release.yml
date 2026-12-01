@@ -27,7 +27,7 @@ jobs:
       version: ${{ steps.meta.outputs.version }}
     steps:
     - name: Checkout the source code
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
     - name: Setup HEMTT
       uses: arma-actions/hemtt@v1
     - name: Version
@@ -38,7 +38,7 @@ jobs:
     - name: Rename build folder
       run: mv .hemttout/release .hemttout/@yard
     - name: Upload Artifact
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: addons
         path: .hemttout/@yard
@@ -49,7 +49,7 @@ jobs:
     runs-on: windows-latest
     steps:
     - name: Checkout the source code
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
     - name: Setup Rust
       uses: dtolnay/rust-toolchain@stable
     - uses: Swatinem/rust-cache@v2
@@ -68,7 +68,7 @@ jobs:
           Copy-Item rust/target/release/yard.pdb symbols/x64/yard_x64.pdb
         }
     - name: Upload Artifact
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: windows
         path: |
@@ -82,7 +82,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout the source code
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
     - name: Setup Rust
       uses: dtolnay/rust-toolchain@stable
     - uses: Swatinem/rust-cache@v2
@@ -98,7 +98,7 @@ jobs:
         cargo zigbuild --manifest-path rust/Cargo.toml --release -p acre2_ext --target x86_64-unknown-linux-gnu.2.28 --no-default-features --features acre2_voice_codec/bundled
         mkdir dist && cp rust/target/x86_64-unknown-linux-gnu/release/libyard.so dist/yard_x64.so
     - name: Upload Artifact
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: linux
         path: dist
@@ -113,7 +113,7 @@ jobs:
       VERSION: ${{ needs.addons.outputs.version }}
     steps:
     - name: Download Artifacts
-      uses: actions/download-artifact@v7
+      uses: actions/download-artifact@v8
       with:
         path: artifacts
     - name: Assemble @yard
@@ -127,7 +127,7 @@ jobs:
         zip -r "yard_${VERSION}.zip" @yard
         (cd symbols && zip -r "../yard_${VERSION}_symbols.zip" .)
     - name: Upload Artifact
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: yard_${{ env.VERSION }}
         path: |
@@ -135,7 +135,7 @@ jobs:
           yard_${{ env.VERSION }}_symbols.zip
     - name: Draft GitHub release
       if: startsWith(github.ref, 'refs/tags/v')
-      uses: softprops/action-gh-release@v2
+      uses: softprops/action-gh-release@v3
       with:
         draft: true
         name: YARD v${{ env.VERSION }}
