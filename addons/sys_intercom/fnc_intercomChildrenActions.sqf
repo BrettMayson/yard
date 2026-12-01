@@ -39,7 +39,7 @@ private _intercomNames = _target getVariable [QGVAR(intercomNames), []];
             _params params ["_intercomNetwork"];
             [_target, _player, _intercomNetwork, INTERCOM_STATIONSTATUS_HASINTERCOMACCESS] call FUNC(getStationConfiguration)
         },
-        {_this call FUNC(intercomListChildrenActions)},
+        {call FUNC(intercomListChildrenActions)},
         _forEachIndex
     ] call ace_interact_menu_fnc_createAction;
     _actions pushBack [_action, [], _target];

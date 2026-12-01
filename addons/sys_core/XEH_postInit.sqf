@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 #include "\a3\ui_f\hpp\defineDIKCodes.inc"
 
-[QGVAR(onRevealUnit), { _this call FUNC(onRevealUnit) }] call CALLSTACK(CBA_fnc_addEventHandler);
+[QGVAR(onRevealUnit), { call FUNC(onRevealUnit) }] call CALLSTACK(CBA_fnc_addEventHandler);
 
 ["CBA_loadoutGet", {
     params ["", "_loadout", ""];

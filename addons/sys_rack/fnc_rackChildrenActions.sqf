@@ -33,7 +33,7 @@ if (_mountedRadio == "") then { // Empty
             QPATHTOEF(ace_interact,data\icons\connector4.paa),
             {true},
             {true},
-            {_this call FUNC(generateMountableRadioActions)},
+            {call FUNC(generateMountableRadioActions)},
             _params
         ] call ace_interact_menu_fnc_createAction;
         _actions pushBack [_action, [], _target];
@@ -98,7 +98,7 @@ if (_mountedRadio == "") then { // Empty
                 QGVAR(stopUsingMountedRadio),
                 LLSTRING(stopUsingRadio),
                 "",
-                {_this call FUNC(stopUsingMountedRadio)},
+                {call FUNC(stopUsingMountedRadio)},
                 {true},
                 {},
                 _mountedRadio
@@ -112,7 +112,7 @@ if (_mountedRadio == "") then { // Empty
                 QGVAR(useMountedRadio),
                 LLSTRING(useRadio),
                 "",
-                {_this call FUNC(startUsingMountedRadio)},
+                {call FUNC(startUsingMountedRadio)},
                 {true},
                 {},
                 _mountedRadio
@@ -141,7 +141,7 @@ if (EGVAR(ace_interact,connectorsEnabled)) then {
         QPATHTOEF(ace_interact,data\icons\connector4.paa),
         {true},
         {true},
-        {_this call EFUNC(ace_interact,generateConnectors)}
+        {call EFUNC(ace_interact,generateConnectors)}
     ] call ace_interact_menu_fnc_createAction;
     _actions pushBack [_action, [], _target];
 };

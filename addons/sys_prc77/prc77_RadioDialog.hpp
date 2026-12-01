@@ -10,7 +10,7 @@ class PRC77_RadioDialog {
     idd = 31337;
     MovingEnable = 0;
     onUnload = QUOTE(['closeGui'] call GUI_INTERACT_EVENT);
-    onLoad = QUOTE(_this call FUNC(render));
+    onLoad = QUOTE(call FUNC(render));
     controlsBackground[] = {"PRC77Background"};
     objects[] = {};
     class PRC77Background {
@@ -100,7 +100,7 @@ class PRC77_RadioDialog {
             w = QUOTE(0.085*SafeZoneW);
             h = QUOTE(0.1*SafeZoneW);
             text = "";
-            onMouseButtonDown = QUOTE(_this call FUNC(onMHzTuneKnobPress));
+            onMouseButtonDown = QUOTE(call FUNC(onMHzTuneKnobPress));
         END_CONTROL
 
         BEGIN_CONTROL(kHzTuneKnobButton,Prc77_RscButton,-1)
@@ -109,7 +109,7 @@ class PRC77_RadioDialog {
             w = QUOTE(0.085*SafeZoneW);
             h = QUOTE(0.1*SafeZoneW);
             text = "";
-            onMouseButtonDown = QUOTE(_this call FUNC(onkHzTuneKnobPress));
+            onMouseButtonDown = QUOTE(call FUNC(onkHzTuneKnobPress));
         END_CONTROL
 
         BEGIN_CONTROL(VolumeKnob,Prc77_RscPicture,108)
@@ -126,7 +126,7 @@ class PRC77_RadioDialog {
             w = QUOTE(0.062*SafeZoneW);
             h = QUOTE(0.072*SafeZoneW);
             text = "";
-            onMouseButtonDown = QUOTE(_this call FUNC(onVolumeKnobPress));
+            onMouseButtonDown = QUOTE(call FUNC(onVolumeKnobPress));
         END_CONTROL
 
         BEGIN_CONTROL(BandSelectorKnob,Prc77_RscPicture,109)
@@ -143,7 +143,7 @@ class PRC77_RadioDialog {
             w = QUOTE(0.082*SafeZoneW);
             h = QUOTE(0.1*SafeZoneW);
             text = "";
-            onMouseButtonDown = QUOTE(_this call FUNC(onBandSelectorKnobPress));
+            onMouseButtonDown = QUOTE(call FUNC(onBandSelectorKnobPress));
         END_CONTROL
 
         BEGIN_CONTROL(FunctionKnob,Prc77_RscPicture,105)
@@ -160,7 +160,7 @@ class PRC77_RadioDialog {
             w = QUOTE(0.062*SafeZoneW);
             h = QUOTE(0.085*SafeZoneW);
             text = "";
-            onMouseButtonDown = QUOTE(_this call FUNC(onFunctionKnobPress));
+            onMouseButtonDown = QUOTE(call FUNC(onFunctionKnobPress));
         END_CONTROL
 
         BEGIN_CONTROL(Preset1Button,Prc77_RscButton,-1)

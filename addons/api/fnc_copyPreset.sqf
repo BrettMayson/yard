@@ -23,7 +23,7 @@ params [
     ["_dstPresetName", "", []]
 ];
 
-if (_radioClass isEqualTo ""  || {_srcPresetName isEqualTo ""} || {_dstPresetName isEqualTo ""}) exitWith {false};
+if (_radioClass isEqualTo ""  || _srcPresetName isEqualTo "" || _dstPresetName isEqualTo "") exitWith {false};
 
 private _presetData = [_radioClass, _srcPresetName] call FUNC(getPresetData);
 if (isNil "_presetData") exitWith { false };

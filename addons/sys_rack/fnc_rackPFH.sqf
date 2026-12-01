@@ -55,7 +55,7 @@ private _readd = [];
         };
     };
 
-    if !(_isRackAccessible || {_isRackHearable}) then {_remove pushBackUnique _x;};
+    if !(_isRackAccessible || _isRackHearable) then {_remove pushBackUnique _x;};
 
     // Radio is in the wrong access-type array (e.g. seat-switching)
     if ((!(_x in _remove)) && {_isRackAccessible isNotEqualTo (_x in ACRE_ACCESSIBLE_RACK_RADIOS)}) then {

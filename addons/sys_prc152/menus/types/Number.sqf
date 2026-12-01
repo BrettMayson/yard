@@ -82,16 +82,16 @@ DFUNC(onButtonPress_Number) = {
 
     TRACE_1("!!!!!!!!!!!!!!!!!!!!!!!!!",(_event select 0));
     switch (_event select 0) do {
-        case '1': { _this call FUNC(doNumberButton); };
-        case '2': { _this call FUNC(doNumberButton); };
-        case '3': { _this call FUNC(doNumberButton); };
-        case '4': { _this call FUNC(doNumberButton); };
-        case '5': { _this call FUNC(doNumberButton); };
-        case '6': { _this call FUNC(doNumberButton); };
-        case '7': { _this call FUNC(doNumberButton); };
-        case '8': { _this call FUNC(doNumberButton); };
-        case '9': { _this call FUNC(doNumberButton); };
-        case '0': { _this call FUNC(doNumberButton); };
+        case '1': { call FUNC(doNumberButton); };
+        case '2': { call FUNC(doNumberButton); };
+        case '3': { call FUNC(doNumberButton); };
+        case '4': { call FUNC(doNumberButton); };
+        case '5': { call FUNC(doNumberButton); };
+        case '6': { call FUNC(doNumberButton); };
+        case '7': { call FUNC(doNumberButton); };
+        case '8': { call FUNC(doNumberButton); };
+        case '9': { call FUNC(doNumberButton); };
+        case '0': { call FUNC(doNumberButton); };
         case 'LEFT': {
             private _editDigits = (MENU_SELECTION_DISPLAYSET(_menu) select 2);
             private _editIndex = SCRATCH_GET_DEF(GVAR(currentRadioId),"menuNumberCursor",0);

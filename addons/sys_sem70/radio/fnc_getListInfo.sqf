@@ -45,4 +45,4 @@
 */
 
 
-_this call FUNC(getChannelDescription);
+call FUNC(getChannelDescription);

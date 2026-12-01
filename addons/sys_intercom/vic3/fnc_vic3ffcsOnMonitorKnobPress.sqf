@@ -51,7 +51,7 @@ if (_monitorPos == VIC3FFCS_MONITOR_KNOB_POSITIONS) then {
     if (_monitorPos != 0) then {
         private _selectedRack = _wiredRacks select (_monitorPos - 1); // RackID, Functionality, Has Access
         private _rackId = _selectedRack select 0;
-        if (_rackId != "" && {_workPos != _monitorPos} && {_selectedRack select 2}) then {
+        if (_rackId != "" && _workPos != _monitorPos && {_selectedRack select 2}) then {
             private _radioId = [_rackId] call EFUNC(sys_rack,getMountedRadio);
 
             _selectedRack set [1, RACK_NO_MONITOR];
@@ -84,7 +84,7 @@ if (_newMonitorPos == VIC3FFCS_MONITOR_KNOB_POSITIONS) then {
             _rackId = _selectedRack select 0;
             private _radioId = [_rackId] call EFUNC(sys_rack,getMountedRadio);
 
-            if ((_newMonitorPos != _workPos) && {_radioId != ""}) then {
+            if ((_newMonitorPos != _workPos) && _radioId != "") then {
                 _selectedRack set [1, RACK_RX_ONLY];
                 [_vehicle, acre_player, _radioId] call EFUNC(sys_rack,startUsingMountedRadio);
             };

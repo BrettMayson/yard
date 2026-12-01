@@ -5,10 +5,10 @@ class CfgVehicles {
             class ACE_MainActions {
                 class ACRE_Interact_External {
                     displayName = CSTRING(externalRadios);
-                    condition = QUOTE(_this call FUNC(isExternalActionAvailable));
+                    condition = QUOTE(call FUNC(isExternalActionAvailable));
                     exceptions[] = {"isNotInside", "isNotSitting"};
                     statement = "true";
-                    insertChildren = QUOTE(_this call FUNC(listChildrenActions));
+                    insertChildren = QUOTE(call FUNC(listChildrenActions));
                     priority = 0.1;
                     icon = ICON_RADIO_CALL;
                 };

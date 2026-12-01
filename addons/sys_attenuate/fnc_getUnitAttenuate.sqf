@@ -58,7 +58,7 @@ if (_vehListener isEqualTo _vehSpeaker) then {
         };
     };
 } else {
-    if (_spectatingInsideVehicle || {_vehListener isNotEqualTo _listener}) then {
+    if (_spectatingInsideVehicle || _vehListener isNotEqualTo _listener) then {
         private _listenerTurnedOut = isTurnedOut _listener;
 
         if (!_listenerTurnedOut) then {

@@ -29,7 +29,7 @@ if (_result isNotEqualTo []) then {
 
     TRACE_4("",_bestSignalStr,_maxSignal,_bestAntStr,_currentAntenna);
 
-    if ((_id == _currentAntenna) || {(_id != _currentAntenna) && {_signal > _maxSignal}}) then {
+    if ((_id == _currentAntenna) || {(_id != _currentAntenna) && _signal > _maxSignal}) then {
         missionNamespace setVariable [_bestSignalStr, _signal];
         missionNamespace setVariable [_bestAntStr, _id];
 

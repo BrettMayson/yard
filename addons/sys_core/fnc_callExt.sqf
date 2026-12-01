@@ -33,7 +33,7 @@ if (_threaded isNotEqualTo false) exitWith {
     };
     GVAR(threadedExtCalls) set [_index, [_callBackArgs, _callBack]];
     (EXTENSION_NAME callExtension [_function, [_index] + _params]) params ["_result", "_returnCode", "_errorCode"];
-    if (_returnCode != 0 || {_errorCode != 0}) then {
+    if (_returnCode != 0 || _errorCode != 0) then {
         WARNING_4("Extension call %1 %2 failed (%3): %4",_function,_params,_returnCode,_result);
         GVAR(threadedExtCalls) set [_index, nil];
         GVAR(threadedExtFree) pushBack _index;
@@ -42,7 +42,7 @@ if (_threaded isNotEqualTo false) exitWith {
 };
 
 (EXTENSION_NAME callExtension [_function, _params]) params ["_result", "_returnCode", "_errorCode"];
-if (_returnCode != 0 || {_errorCode != 0}) exitWith {
+if (_returnCode != 0 || _errorCode != 0) exitWith {
     WARNING_4("Extension call %1 %2 failed (%3): %4",_function,_params,_returnCode,_result);
     nil
 };

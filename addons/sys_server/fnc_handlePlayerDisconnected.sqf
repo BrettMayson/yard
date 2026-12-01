@@ -21,7 +21,7 @@
 
 params ["", ["_uid", ""], "", "", ["_ownerId", -1]];
 
-if (GVAR(voiceReady) && {_uid != ""}) then {
+if (GVAR(voiceReady) && _uid != "") then {
     ["authority:remove", [_uid]] call EFUNC(sys_io,ext);
 };
 

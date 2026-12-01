@@ -30,7 +30,7 @@ private _names = [];
     private _name = getText (_x >> "name");
 
     // Has name and isAcre, assume valid radio class
-    if (_isRadio && {_hasComponents} && {_name != ""}) then {
+    if (_isRadio && _hasComponents && _name != "") then {
         _classes pushBack (configName _x);
         _names pushBack _name;
     };

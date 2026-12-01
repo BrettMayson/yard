@@ -173,7 +173,7 @@ if (_transmissionsChanged) then {
     //cache the results of this codeblock
     //invalidate cache on start/end transmissions and after a period of time ~1sec
     // acre_player sideChat format["c: %1", SCRATCH_GET(_radioId,"cachedTransmissions")];
-    if (!SCRATCH_GET(_radioId,"cachedTransmissions") || {diag_tickTime - SCRATCH_GET_DEF(_radioId,"cachedTransmissionsTime",diag_tickTime-3) > 2.5} || {_transmissionsChanged}) then {
+    if (!SCRATCH_GET(_radioId,"cachedTransmissions") || {diag_tickTime - SCRATCH_GET_DEF(_radioId,"cachedTransmissionsTime",diag_tickTime-3) > 2.5} || _transmissionsChanged) then {
         private _radioRxData = [_radioId, "getCurrentChannelData"] call EFUNC(sys_data,dataEvent);
         // diag_log text format["%1 NON-CACHED", diag_tickTime];
         if (HASH_GET(_radioRxData,"mode") == "singleChannel") then {

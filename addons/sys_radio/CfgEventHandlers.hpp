@@ -18,6 +18,6 @@ class Extended_PostInit_EventHandlers {
 
 class Extended_Killed_EventHandlers {
     class Man {
-        ADDON = QUOTE(_this call FUNC(onPlayerKilled));
+        ADDON = QUOTE(call FUNC(onPlayerKilled));
     };
 };

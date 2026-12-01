@@ -40,7 +40,7 @@ private _modifiedVolume = 0;
 {
     _x params ["_intercomName", "_intercomInUse"];
     private _connected = ([_vehicle, acre_player, _forEachIndex, INTERCOM_STATIONSTATUS_CONNECTION] call FUNC(getStationConfiguration)) > 0;
-    if ((_intercomName in _connectedIntercoms) && {_connected}) then {
+    if ((_intercomName in _connectedIntercoms) && _connected) then {
         private _intercomVolume = [_vehicle, acre_player, _forEachIndex, INTERCOM_STATIONSTATUS_VOLUME] call FUNC(getStationConfiguration);
         private _tempVolume = _intercomVolume;
         if (_intercomInUse && {_accentConfig select _forEachIndex}) then {

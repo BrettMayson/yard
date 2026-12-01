@@ -34,7 +34,7 @@ if (_id in ACRE_SPECTATORS_LIST && {ACRE_IS_SPECTATOR}) then {
 };
 
 private _listenerPos = ACRE_LISTENER_POS;
-if (_bothSpectating || {_isIntercomAttenuate}) then {
+if (_bothSpectating || _isIntercomAttenuate) then {
     _emitterPos = ACRE_LISTENER_POS;
     _emitterDir = ACRE_LISTENER_DIR;
 } else {
@@ -86,7 +86,7 @@ if (_isIntercomAttenuate) then {
     _underwater = false;
 };
 
-if (GVAR(isDeaf) || {_unit getVariable [QGVAR(isDisabled), false]} || {_underwater}) then {
+if (GVAR(isDeaf) || {_unit getVariable [QGVAR(isDisabled), false]} || _underwater) then {
     _directVolume = 0.0;
 };
 

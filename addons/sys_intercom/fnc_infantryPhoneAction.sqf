@@ -51,7 +51,7 @@ private _infantryPhoneAction = [
         if (!_targetAlive || {(_this select 2) isNotEqualTo [0, 0, 0]}) exitWith {_targetAlive};
         ([_player, _target] call ace_interaction_fnc_getInteractionDistance) < PHONE_MAXDISTANCE_DEFAULT
     },
-    {_this call FUNC(infantryPhoneChildrenActions)},
+    {call FUNC(infantryPhoneChildrenActions)},
     _position,
     _position,
     PHONE_MAXDISTANCE_HULL // Works for main actions only, used when custom position is defined
@@ -83,7 +83,7 @@ private _infantryPhoneSpeakerAction = [
         _intercomAvailable && {!_ringingDisabled}  // For now, hide infantry phone action if there is no ringing since it is the only
                                                    // functionality that is being provided.
     },
-    {_this call FUNC(infantryPhoneChildrenActions)},
+    {call FUNC(infantryPhoneChildrenActions)},
     [],
     [0, 0, 0],
     2,

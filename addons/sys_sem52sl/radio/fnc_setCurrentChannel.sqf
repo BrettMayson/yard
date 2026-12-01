@@ -49,7 +49,7 @@ HASH_SET(_radioData,"currentChannel",_newChannel);
 
 private _channelKnobPosition = _newChannel+2; // position 0 is off, 1 is last channel, so offset by 2
 private _currentChannelKnobPosition = HASH_GET(_radioData,"channelKnobPosition");
-if (_currentChannelKnobPosition != 1 && {_currentChannelKnobPosition != _channelKnobPosition}) then {
+if (_currentChannelKnobPosition != 1 && _currentChannelKnobPosition != _channelKnobPosition) then {
     HASH_SET(_radioData,"channelKnobPosition",_channelKnobPosition);
     if (GVAR(currentRadioId) isNotEqualTo -1) then { // is dialog open.
         [MAIN_DISPLAY] call FUNC(render);

@@ -27,7 +27,7 @@ private _modeTX = HASH_GET(_radioTxData,"mode");
 private _modeRX = HASH_GET(_radioRxData,"mode");
 private _match = false;
 
-if (_modeTX == "sem70AKW" && {_modeRX == "sem70AKW"}) then {
+if (_modeTX == "sem70AKW" && _modeRX == "sem70AKW") then {
     private _frequenciesTX = HASH_GET(_radioTxData,"frequencies");
     private _frequenciesRX = HASH_GET(_radioRxData,"frequencies");
 

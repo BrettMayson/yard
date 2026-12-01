@@ -11,8 +11,8 @@ class RscProgress;
 class GVAR(MicTest) {
     idd = -1;
     movingEnable = 0;
-    onLoad = QUOTE(_this call FUNC(micTestLoad));
-    onUnload = QUOTE(_this call FUNC(micTestUnload));
+    onLoad = QUOTE(call FUNC(micTestLoad));
+    onUnload = QUOTE(call FUNC(micTestUnload));
 
     class controlsBackground {
         class Background: RscText {

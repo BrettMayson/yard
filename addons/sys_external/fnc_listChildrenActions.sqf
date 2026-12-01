@@ -38,7 +38,7 @@ private _ownSharedRadios = [acre_player] call FUNC(getSharedExternalRadios);
     private _picture = getText (_item >> "picture");
 
     if ([_x, acre_player] call FUNC(checkListChildrenActions)) then {
-        private _action = [_x, _displayName, _picture, {}, {true}, {_this call FUNC(childrenActions)}, [_x]] call ace_interact_menu_fnc_createAction;
+        private _action = [_x, _displayName, _picture, {}, {true}, {call FUNC(childrenActions)}, [_x]] call ace_interact_menu_fnc_createAction;
         _actions pushBack [_action, [], _target];
     };
 } forEach _sharedRadios;

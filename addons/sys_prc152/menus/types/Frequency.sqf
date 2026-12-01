@@ -83,16 +83,16 @@ DFUNC(onButtonPress_Frequency) = {
 
     TRACE_1("!!!!!!!!!!!!!!!!!!!!!!!!!",(_event select 0));
     switch (_event select 0) do {
-        case '1': { _this call FUNC(doFrequencyButton); };
-        case '2': { _this call FUNC(doFrequencyButton); };
-        case '3': { _this call FUNC(doFrequencyButton); };
-        case '4': { _this call FUNC(doFrequencyButton); };
-        case '5': { _this call FUNC(doFrequencyButton); };
-        case '6': { _this call FUNC(doFrequencyButton); };
-        case '7': { _this call FUNC(doFrequencyButton); };
-        case '8': { _this call FUNC(doFrequencyButton); };
-        case '9': { _this call FUNC(doFrequencyButton); };
-        case '0': { _this call FUNC(doFrequencyButton); };
+        case '1': { call FUNC(doFrequencyButton); };
+        case '2': { call FUNC(doFrequencyButton); };
+        case '3': { call FUNC(doFrequencyButton); };
+        case '4': { call FUNC(doFrequencyButton); };
+        case '5': { call FUNC(doFrequencyButton); };
+        case '6': { call FUNC(doFrequencyButton); };
+        case '7': { call FUNC(doFrequencyButton); };
+        case '8': { call FUNC(doFrequencyButton); };
+        case '9': { call FUNC(doFrequencyButton); };
+        case '0': { call FUNC(doFrequencyButton); };
         case 'LEFT': {
             private _editDigits = (MENU_SELECTION_DISPLAYSET(_menu) select 2);
             private _editIndex = SCRATCH_GET_DEF(GVAR(currentRadioId),"menuFrequencyCursor",0);

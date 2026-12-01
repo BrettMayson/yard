@@ -104,7 +104,7 @@ if (_okRadios isNotEqualTo []) then {
         } else {
             _params = _unit getVariable ["ACRE_%1CachedSampleParams"+_x, []];
         };
-        if (!GVAR(fullDuplex) || {_x != _radioid}) then {
+        if (!GVAR(fullDuplex) || _x != _radioid) then {
             _returns pushBack _params;
         };
     } forEach _okRadios;

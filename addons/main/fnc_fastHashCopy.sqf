@@ -19,7 +19,7 @@
 private _return = [];
 
 if (IS_ARRAY(_this)) then {
-    _return = _this call FUNC(fastHashCopyArray);
+    _return = call FUNC(fastHashCopyArray);
 } else {
     _return = call FUNC(fastHashCreate);
     {

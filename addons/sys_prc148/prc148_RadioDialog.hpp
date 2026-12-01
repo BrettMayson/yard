@@ -120,7 +120,7 @@ class PRC148_RadioDialog {
     idd = 31337;
     MovingEnable = 0;
     onUnload = QUOTE(['closeGui'] call GUI_INTERACT_EVENT);
-    onLoad = QUOTE(_this call FUNC(render));
+    onLoad = QUOTE(call FUNC(render));
 
     controlsBackground[] = {"PRC148Background"};
     objects[] = {};
@@ -328,7 +328,7 @@ class PRC148_RadioDialog {
 
             onMouseEnter = "[_this, 'Volume'] call acre_sys_prc148_fnc_onKnobMouseEnter;";
             onMouseExit = "[_this, 'Volume'] call acre_sys_prc148_fnc_onKnobMouseExit;";
-            onMouseButtonUp = "_this call acre_sys_prc148_fnc_onVolumeKnobPress;";
+            onMouseButtonUp = "call acre_sys_prc148_fnc_onVolumeKnobPress;";
             toolTip = QUOTE(Current volume: 100%);
         END_CONTROL
 
@@ -350,7 +350,7 @@ class PRC148_RadioDialog {
 
             onMouseEnter = "[_this, 'Channel'] call acre_sys_prc148_fnc_onKnobMouseEnter;";
             onMouseExit = "[_this, 'Channel'] call acre_sys_prc148_fnc_onKnobMouseExit;";
-            onMouseButtonUp = "_this call acre_sys_prc148_fnc_onChannelKnobPress;";
+            onMouseButtonUp = "call acre_sys_prc148_fnc_onChannelKnobPress;";
             toolTip = ECSTRING(sys_radio,ui_ChangeChannel);
         END_CONTROL
     };

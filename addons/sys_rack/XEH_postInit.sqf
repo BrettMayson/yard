@@ -18,8 +18,8 @@ if (!isNull objectParent acre_player) then {
 ["Ship_F", "init", FUNC(initActionVehicle), nil, nil, true] call CBA_fnc_addClassEventHandler;
 
 // EH for vehicle racks
-[QGVAR(returnRackId), { _this call FUNC(onReturnRackId) }] call CALLSTACK(CBA_fnc_addEventHandler);
-[QGVAR(returnRadioId), { _this call FUNC(onReturnRadioId) }] call CALLSTACK(CBA_fnc_addEventHandler);
+[QGVAR(returnRackId), { call FUNC(onReturnRackId) }] call CALLSTACK(CBA_fnc_addEventHandler);
+[QGVAR(returnRadioId), { call FUNC(onReturnRadioId) }] call CALLSTACK(CBA_fnc_addEventHandler);
 
 // EH for API functions
 [QGVAR(initVehicleRacksActions), {

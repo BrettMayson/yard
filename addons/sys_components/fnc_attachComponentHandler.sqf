@@ -34,4 +34,4 @@ if (isNil "_connectorData") then {
 
 _connectorData set[_childConnector, [_componentId, _parentConnector, _attributes]];
 
-_this call EFUNC(sys_data,handleSetData);
+call EFUNC(sys_data,handleSetData);

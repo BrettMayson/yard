@@ -18,4 +18,4 @@
 
 if (!hasInterface) exitWith {};
 
-_this call EFUNC(sys_core,addDisplayPassthroughKeys);
+call EFUNC(sys_core,addDisplayPassthroughKeys);

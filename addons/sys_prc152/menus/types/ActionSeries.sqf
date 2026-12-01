@@ -53,7 +53,7 @@ DFUNC(renderMenu_ActionSeries) = {
         SET_STATE("menuAction",_currentAction);
 
         if (_saveAction+1 != _currentAction) then {
-            _this call FUNC(renderMenu_ActionSeries);
+            call FUNC(renderMenu_ActionSeries);
         };
     } else {
         TRACE_1("ACTIONS COMPLETE",_currentAction);

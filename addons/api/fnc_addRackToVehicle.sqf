@@ -104,7 +104,7 @@ private _selectPlayer = {
     private _player = objNull;
 
     private _vehiclePresetName = [_vehicle] call FUNC(getVehicleRacksPreset);
-    if (_condition isEqualTo {} && {_vehiclePresetName isNotEqualTo ""}) then {
+    if (_condition isEqualTo {} && _vehiclePresetName isNotEqualTo "") then {
         private _crewPlayers = [_vehicle] call EFUNC(sys_core,getPlayersInVehicle);
 
         if (_crewPlayers isNotEqualTo []) then {

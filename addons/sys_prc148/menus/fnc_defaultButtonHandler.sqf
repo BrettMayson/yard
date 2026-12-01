@@ -19,7 +19,7 @@
 params ["_button"];
 
 if (_button == "ENT") then {
-    _this call FUNC(handleMenuButtonEnter);
+    call FUNC(handleMenuButtonEnter);
 };
 if (_button == "UP") then {
     [1, _this] call FUNC(handleMenuDirButton);
@@ -28,7 +28,7 @@ if (_button == "DOWN") then {
     [-1, _this] call FUNC(handleMenuDirButton);
 };
 if (_button == "ESC") then {
-    _this call FUNC(handleEscButton);
+    call FUNC(handleEscButton);
     if (GET_STATE("currentState") == "GroupDisplay") then {
         [GVAR(currentRadioId), "DefaultDisplay"] call FUNC(changeState);
     };
@@ -41,6 +41,6 @@ if (_button == "GR") then {
     // SET_STATE("editEntry",true);
 };
 if (_button == "MODE") then {
-    _this call FUNC(handleModeButton);
+    call FUNC(handleModeButton);
 };
 [GET_DISPLAY] call FUNC(render);

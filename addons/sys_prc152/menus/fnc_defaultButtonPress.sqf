@@ -63,7 +63,7 @@ switch (_event select 0) do {
         TRACE_1("New knob position",_knobPosition);
         SET_STATE("knobPosition",_knobPosition);
 
-        _this call FUNC(changeMode);
+        call FUNC(changeMode);
     };
 };
 

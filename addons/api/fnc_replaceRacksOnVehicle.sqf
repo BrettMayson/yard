@@ -36,7 +36,7 @@ if (isNull _vehicle) exitWith {
     false
 };
 
-if (_fromRack == "" || {_toRack == ""}) exitWith {
+if (_fromRack == "" || _toRack == "") exitWith {
     WARNING_1("Racks to replace on vehicle %1 were not defined",_vehicle);
     false
 };

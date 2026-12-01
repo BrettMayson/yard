@@ -47,4 +47,4 @@ if (!hasInterface) exitWith {};
     [[ICON_RADIO_CALL], [_message], true] call CBA_fnc_notify;
 }] call CBA_fnc_addEventHandler;
 
-[QGVAR(giveRadioAction), {_this call FUNC(startUsingExternalRadio)}] call CBA_fnc_addEventHandler;
+[QGVAR(giveRadioAction), {call FUNC(startUsingExternalRadio)}] call CBA_fnc_addEventHandler;

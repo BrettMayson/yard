@@ -19,8 +19,8 @@
 TRACE_1("ACRE DATA EVENT",_this);
 private _return = nil;
 
-private _systemReturn = _this call FUNC(processSysEvent);
-private _radioReturn = _this call FUNC(processRadioEvent);
+private _systemReturn = call FUNC(processSysEvent);
+private _radioReturn = call FUNC(processRadioEvent);
 
 TRACE_2("ACRE DATA EVENT RETURN",_systemReturn,_radioReturn);
 if (isNil "_radioReturn" && {!isNil "_systemReturn"}) then {

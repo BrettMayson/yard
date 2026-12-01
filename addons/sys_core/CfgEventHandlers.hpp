@@ -18,31 +18,31 @@ class Extended_PostInit_EventHandlers {
 
 class Extended_Killed_EventHandlers {
     class Man {
-        ADDON = QUOTE(_this call FUNC(onPlayerKilled));
+        ADDON = QUOTE(call FUNC(onPlayerKilled));
     };
 };
 
 class Extended_DisplayLoad_EventHandlers {
     class RscDisplayArsenal {
-        ADDON = QUOTE(_this call FUNC(arsenalOpen));
+        ADDON = QUOTE(call FUNC(arsenalOpen));
     };
     class RscDisplayAVTerminal {
-        ADDON = QUOTE(_this call FUNC(avTerminalDisplayLoad));
+        ADDON = QUOTE(call FUNC(avTerminalDisplayLoad));
     };
     class RscDisplayEGSpectator {
-        ADDON = QUOTE(_this call FUNC(spectatorEGDisplayLoad));
+        ADDON = QUOTE(call FUNC(spectatorEGDisplayLoad));
     };
     // Escape → Options: adds the ACRE Microphone Test button
     class RscDisplayOptions {
-        ADDON = QUOTE(_this call FUNC(optionsDisplayLoad));
+        ADDON = QUOTE(call FUNC(optionsDisplayLoad));
     };
 };
 
 class Extended_DisplayUnload_EventHandlers {
     class RscDisplayArsenal {
-        ADDON = QUOTE(_this call FUNC(arsenalClose));
+        ADDON = QUOTE(call FUNC(arsenalClose));
     };
     class RscDisplayEGSpectator {
-        ADDON = QUOTE(_this call FUNC(spectatorEGDisplayUnload));
+        ADDON = QUOTE(call FUNC(spectatorEGDisplayUnload));
     };
 };

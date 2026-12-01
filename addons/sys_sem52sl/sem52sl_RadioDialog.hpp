@@ -13,7 +13,7 @@ class SEM52SL_RadioDialog {
     idd = 31532;
     MovingEnable = 0;
     onUnload = QUOTE(['closeGui'] call GUI_INTERACT_EVENT);
-    onLoad = QUOTE(_this call FUNC(render));
+    onLoad = QUOTE(call FUNC(render));
     controlsBackground[] = {};
     objects[] = {};
     class controls {
@@ -105,7 +105,7 @@ class SEM52SL_RadioDialog {
             w = QUOTE((1.15/0.8)*0.050*SafeZoneH);
             h = QUOTE((1.15/0.8)*0.050*SafeZoneH);
             text = "";
-            onMouseButtonUp = QUOTE(_this call FUNC(onChannelKnobPress));
+            onMouseButtonUp = QUOTE(call FUNC(onChannelKnobPress));
             toolTip = ECSTRING(sys_radio,ui_ChangeChannel);
         END_CONTROL
 
@@ -115,7 +115,7 @@ class SEM52SL_RadioDialog {
             w = QUOTE((1.35/0.8)*0.050*SafeZoneH);
             h = QUOTE((1.15/0.8)*0.050*SafeZoneH);
             text = "";
-            onMouseButtonUp = QUOTE(_this call FUNC(onVolumeKnobPress));
+            onMouseButtonUp = QUOTE(call FUNC(onVolumeKnobPress));
             toolTip = ECSTRING(sys_radio,ui_ChangeVolume);
         END_CONTROL
 
@@ -125,7 +125,7 @@ class SEM52SL_RadioDialog {
             w = QUOTE((1.15/0.8)*0.050*SafeZoneH * 4/3);
             h = QUOTE((1.15/0.8)*0.050*SafeZoneH);
             text = "";
-            onMouseButtonUp = QUOTE(_this call FUNC(onPTTButtonPress));
+            onMouseButtonUp = QUOTE(call FUNC(onPTTButtonPress));
             toolTip = QUOTE(PTT);
         END_CONTROL
 
@@ -135,7 +135,7 @@ class SEM52SL_RadioDialog {
             w = QUOTE((1.15/0.8)*0.050*SafeZoneH * 4/3);
             h = QUOTE((1.15/0.8)*0.050*SafeZoneH);
             text = "";
-            onMouseButtonUp = QUOTE(_this call FUNC(onAudioSocketPress));
+            onMouseButtonUp = QUOTE(call FUNC(onAudioSocketPress));
             toolTip = QUOTE(Plug/Unplug headset);
         END_CONTROL
 

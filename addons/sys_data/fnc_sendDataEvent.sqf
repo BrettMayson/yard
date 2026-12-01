@@ -17,8 +17,8 @@
  */
 
 if (isServer) then {
-    _this call FUNC(serverPropDataEvent);
-    _this call FUNC(onDataChangeEvent);
+    call FUNC(serverPropDataEvent);
+    call FUNC(onDataChangeEvent);
 } else {
     ACREs = _this;
     publicVariableServer "ACREs";

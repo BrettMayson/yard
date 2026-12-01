@@ -31,7 +31,7 @@ private _condition = {true};
 private _statement = {}; // With no statement the action will only show if it has children
 private _text = LLSTRING(Racks);
 private _icon = QPATHTOEF(ace_interact,data\icons\rack3.paa);
-private _children = {_this call FUNC(rackListChildrenActions);};
+private _children = {call FUNC(rackListChildrenActions);};
 
 // Passenger action
 private _action = [QGVAR(racks), _text, _icon, _statement, _condition, _children, [], {[0,0,0]},2,[false, true, false, false, false]] call ace_interact_menu_fnc_createAction;

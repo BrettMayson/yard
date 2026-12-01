@@ -14,7 +14,7 @@ class PRC343_RadioDialog {
     idd = 31337;
     MovingEnable = 0;
     onUnload = QUOTE(['closeGui'] call GUI_INTERACT_EVENT);
-    onLoad = QUOTE(_this call FUNC(render));
+    onLoad = QUOTE(call FUNC(render));
     controlsBackground[] = {"PRC343Background"};
     objects[] = {};
     class PRC343Background {
@@ -72,7 +72,7 @@ class PRC343_RadioDialog {
             h = QUOTE(SCALE*0.1*SafeZoneH);
             colorBackground[] = {0, 1, 0, 0};
             text = "";
-            onMouseButtonUp = QUOTE(_this call FUNC(onVolumeKnobPress));
+            onMouseButtonUp = QUOTE(call FUNC(onVolumeKnobPress));
             toolTip = ECSTRING(sys_radio,ui_ChangeVolume);
         END_CONTROL
 
@@ -83,7 +83,7 @@ class PRC343_RadioDialog {
             h = QUOTE(SCALE*0.4*SafeZoneH);
             //colorBackground[] = {0, 0, 1, 0.2};
             text = "";
-            onMouseButtonUp = QUOTE(_this call FUNC(onPTTHandlePress));
+            onMouseButtonUp = QUOTE(call FUNC(onPTTHandlePress));
             toolTip = QUOTE(Detach Handle);
         END_CONTROL
 

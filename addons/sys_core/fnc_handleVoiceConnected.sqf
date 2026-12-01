@@ -25,7 +25,7 @@ if (!isNull acre_player) then {
 };
 
 // Spectators are tracked by peer ID on the server: move the registration to the new ID.
-if (ACRE_IS_SPECTATOR && {_oldId != _peerId} && {_oldId != -1}) then {
+if (ACRE_IS_SPECTATOR && _oldId != _peerId && {_oldId != -1}) then {
     [QEGVAR(sys_server,onSetSpector), [_oldId, 0, clientOwner]] call CALLSTACK(CBA_fnc_serverEvent);
     [QEGVAR(sys_server,onSetSpector), [_peerId, 1, clientOwner]] call CALLSTACK(CBA_fnc_serverEvent);
 };

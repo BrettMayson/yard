@@ -83,7 +83,7 @@ private _text = switch (_radioClass) do {
 private _pttAssign = [] call EFUNC(api,getMultiPushToTalkAssignment);
 private _radioKey = (_pttAssign find _radioId) + 1;
 
-if (_radioKey > 0 && {_radioKey < 4}) then {
+if (_radioKey > 0 && _radioKey < 4) then {
     _text = format ["%1: %2", _radioKey, _text];
 };
 

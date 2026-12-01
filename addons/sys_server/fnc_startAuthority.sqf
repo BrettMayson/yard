@@ -35,7 +35,7 @@ if (isNil QGVAR(voiceStatePFH)) then {
 };
 
 private _port = parseNumber (missionNamespace getVariable [QGVAR(voicePort), "9987"]);
-if (_port < 0 || {_port > 65535}) exitWith {
+if (_port < 0 || _port > 65535) exitWith {
     ERROR_1("Voice port %1 is not a valid UDP port. Set it in the YARD Voice Server settings.",_port);
 };
 private _address = missionNamespace getVariable [QGVAR(voiceAddress), ""];

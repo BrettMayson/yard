@@ -24,7 +24,7 @@
 params ["_intercomStatus", "_configOptions", "_vehicle"];
 _configOptions params ["_volume", "_monitoringRack", "_workRack", "_voiceActivation"];
 
-if ((_volume < 0) || {_volume > 1.0}) then {
+if ((_volume < 0) || _volume > 1.0) then {
     ERROR_1("Intercom volume out of range for vehicle %1",_vehicle);
     _volume = 1.0;
 };

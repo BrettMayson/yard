@@ -57,7 +57,7 @@ switch (_function) do {
         [] call EFUNC(sys_core,handleVoiceDisconnected);
         // The server stops its voice server at mission end (possibly just before our own
         // mission end event): expected, so no warning.
-        if (GVAR(missionEnded) || {_reason == "server shutting down"}) exitWith {
+        if (GVAR(missionEnded) || _reason == "server shutting down") exitWith {
             INFO_1("Disconnected from the voice server: %1",_reason);
         };
         WARNING_1("Disconnected from the voice server: %1",_reason);

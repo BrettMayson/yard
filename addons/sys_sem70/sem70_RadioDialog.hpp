@@ -14,7 +14,7 @@ class SEM70_RadioDialog {
     idd = 31532;
     MovingEnable = 0;
     onUnload = QUOTE(['closeGui'] call GUI_INTERACT_EVENT);
-    onLoad = QUOTE(_this call FUNC(render));
+    onLoad = QUOTE(call FUNC(render));
     controlsBackground[] = {/*SEM70Background*/};
     objects[] = {};
     /*class SEM70Background {
@@ -223,7 +223,7 @@ class SEM70_RadioDialog {
             h = QUOTE((1.15/0.8)*0.050*SafeZoneH);
             colorBackground[] = {1, 0, 0, 0};
             text = "";
-            onMouseButtonUp = QUOTE(_this call FUNC(onVolumeKnobTurn));
+            onMouseButtonUp = QUOTE(call FUNC(onVolumeKnobTurn));
             toolTip = ECSTRING(sys_radio,ui_ChangeVolume);
         END_CONTROL
 
@@ -234,7 +234,7 @@ class SEM70_RadioDialog {
             h = QUOTE((1.15/0.8)*0.050*SafeZoneH);
             colorBackground[] = {0, 1, 0, 0};
             text = "";
-            onMouseButtonUp = QUOTE(_this call FUNC(onMainKnobTurn));
+            onMouseButtonUp = QUOTE(call FUNC(onMainKnobTurn));
             toolTip = QUOTE(Change Power);
         END_CONTROL
 
@@ -245,7 +245,7 @@ class SEM70_RadioDialog {
             h = QUOTE((1.15/0.8)*0.050*SafeZoneH);
             colorBackground[] = {0, 0, 1, 0};
             text = "";
-            onMouseButtonUp = QUOTE(_this call FUNC(onFunctionKnobTurn));
+            onMouseButtonUp = QUOTE(call FUNC(onFunctionKnobTurn));
             toolTip = QUOTE(Change Mode);
         END_CONTROL
 
@@ -256,7 +256,7 @@ class SEM70_RadioDialog {
             h = QUOTE((1.15/0.8)*0.050*SafeZoneH);
             colorBackground[] = {1, 0, 1, 0};
             text = "";
-            onMouseButtonUp = QUOTE(_this call FUNC(onChannelStepKnobTurn));
+            onMouseButtonUp = QUOTE(call FUNC(onChannelStepKnobTurn));
             toolTip = QUOTE(Change Frequency Spacing);
         END_CONTROL
 
@@ -267,7 +267,7 @@ class SEM70_RadioDialog {
             h = QUOTE((1.15/0.8)*0.050*SafeZoneH);
             colorBackground[] = {1, 0, 0, 0};
             text = "";
-            onMouseButtonUp = QUOTE(_this call FUNC(onMHzKnobTurn));
+            onMouseButtonUp = QUOTE(call FUNC(onMHzKnobTurn));
             toolTip = QUOTE(Change MHz);
         END_CONTROL
 
@@ -278,7 +278,7 @@ class SEM70_RadioDialog {
             h = QUOTE((1.15/0.8)*0.050*SafeZoneH);
             colorBackground[] = {0, 0, 1, 0};
             text = "";
-            onMouseButtonUp = QUOTE(_this call FUNC(onkHzKnobTurn));
+            onMouseButtonUp = QUOTE(call FUNC(onkHzKnobTurn));
             toolTip = QUOTE(Change kHz);
         END_CONTROL
 
@@ -289,7 +289,7 @@ class SEM70_RadioDialog {
             h = QUOTE((1.15/0.8)*0.050*SafeZoneH);
             colorBackground[] = {0, 0, 1, 0};
             text = "";
-            onMouseButtonDown = QUOTE(_this call FUNC(onDisplayButtonPress));
+            onMouseButtonDown = QUOTE(call FUNC(onDisplayButtonPress));
             toolTip = QUOTE(Lit Display);
         END_CONTROL
 
@@ -300,7 +300,7 @@ class SEM70_RadioDialog {
             h = QUOTE((1.15/0.8)*0.050*SafeZoneH);
             colorBackground[] = {0, 0, 1, 0};
             text = "";
-            onMouseButtonDown = QUOTE(_this call FUNC(onMemorySlotKnobTurn));
+            onMouseButtonDown = QUOTE(call FUNC(onMemorySlotKnobTurn));
             toolTip = QUOTE(Change Memory Slot);
         END_CONTROL
 
@@ -311,7 +311,7 @@ class SEM70_RadioDialog {
             h = QUOTE((1.15/0.8)*0.050*SafeZoneH);
             colorBackground[] = {0, 1, 0, 0};
             text = "";
-            onMouseButtonDown = QUOTE(_this call FUNC(onNetworkKnobTurn));
+            onMouseButtonDown = QUOTE(call FUNC(onNetworkKnobTurn));
             toolTip = QUOTE(Network 1);
         END_CONTROL
 
@@ -322,7 +322,7 @@ class SEM70_RadioDialog {
             h = QUOTE((1.15/0.8)*0.050*SafeZoneH);
             colorBackground[] = {1, 0, 0, 0};
             text = "";
-            onMouseButtonDown = QUOTE(_this call FUNC(onNetworkKnobTurn));
+            onMouseButtonDown = QUOTE(call FUNC(onNetworkKnobTurn));
             toolTip = QUOTE(Network 2);
         END_CONTROL
 
@@ -333,7 +333,7 @@ class SEM70_RadioDialog {
             h = QUOTE((1.15/0.8)*0.050*SafeZoneH);
             colorBackground[] = {1, 0, 1, 0};
             text = "";
-            onMouseButtonDown = QUOTE(_this call FUNC(onNetworkKnobTurn));
+            onMouseButtonDown = QUOTE(call FUNC(onNetworkKnobTurn));
             toolTip = QUOTE(Network 3);
         END_CONTROL
     };

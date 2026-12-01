@@ -27,7 +27,7 @@ _ctrlRadioSlot ctrlCommit 0;
 private _ctrlGroundItems = _display displayCtrl IDC_FG_GROUND_ITEMS;
 
 _ctrlGroundItems ctrlAddEventHandler ["MouseButtonDown", {
-    _this call FUNC(inventoryListMouseDown);
+    call FUNC(inventoryListMouseDown);
 }];
 
 _ctrlGroundItems ctrlAddEventHandler ["MouseButtonUp", {
@@ -39,7 +39,7 @@ _ctrlGroundItems ctrlAddEventHandler ["MouseButtonUp", {
 private _ctrlContainerItems = _display displayCtrl IDC_FG_CHOSEN_CONTAINER;
 
 _ctrlContainerItems ctrlAddEventHandler ["MouseButtonDown", {
-    _this call FUNC(inventoryListMouseDown);
+    call FUNC(inventoryListMouseDown);
 }];
 
 _ctrlContainerItems ctrlAddEventHandler ["MouseButtonUp", {

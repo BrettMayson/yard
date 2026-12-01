@@ -40,7 +40,7 @@ TRACE_7("rack actions",_accessibleRacks,_hearableRacks,_racks,_radios,_usableRad
         QPATHTOEF(ace_interact,data\icons\rack.paa),
         {true},
         {true},
-        {_this call FUNC(rackChildrenActions);},
+        {call FUNC(rackChildrenActions);},
         [_x]
     ] call ace_interact_menu_fnc_createAction;
     _actions pushBack [_action, [], _target];

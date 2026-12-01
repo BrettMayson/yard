@@ -8,7 +8,7 @@ class CfgVehicles {
                     condition = QUOTE(_player call FUNC(checkInfantryPhoneAvailability));
                     exceptions[] = {"isNotInside", "isNotSitting"};
                     statement = "true";
-                    insertChildren = QUOTE(_this call FUNC(infantryPhoneChildrenActions));
+                    insertChildren = QUOTE(call FUNC(infantryPhoneChildrenActions));
                     priority = 0.1;
                     icon = ICON_RADIO_CALL;
                  };

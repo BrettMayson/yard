@@ -12,8 +12,8 @@
 class VIC3FFCS_IntercomDialog {
     idd = 31337;
     MovingEnable = 0;
-    onUnload = QUOTE(_this call FUNC(closeGui));
-    onLoad = QUOTE(_this call FUNC(vic3ffcsRender));
+    onUnload = QUOTE(call FUNC(closeGui));
+    onLoad = QUOTE(call FUNC(vic3ffcsRender));
     controlsBackground[] = {};
     objects[] = {};
 
@@ -65,7 +65,7 @@ class VIC3FFCS_IntercomDialog {
             w = QUOTE((1.15/0.8)*0.050*SafeZoneH);
             h = QUOTE((1.15/0.8)*0.050*SafeZoneH);
             text = "";
-            onMouseButtonUp = QUOTE(_this call FUNC(vic3ffcsOnIntercomKnobPress));
+            onMouseButtonUp = QUOTE(call FUNC(vic3ffcsOnIntercomKnobPress));
             toolTip = QUOTE(Change intercom activation);
         END_CONTROL
 
@@ -75,7 +75,7 @@ class VIC3FFCS_IntercomDialog {
             w = QUOTE((1.15/0.8)*0.050*SafeZoneH);
             h = QUOTE((1.15/0.8)*0.050*SafeZoneH);
             text = "";
-            onMouseButtonUp = QUOTE(_this call FUNC(vic3ffcsOnMonitorKnobPress));
+            onMouseButtonUp = QUOTE(call FUNC(vic3ffcsOnMonitorKnobPress));
             toolTip = QUOTE(Change monitored radio);
         END_CONTROL
 
@@ -85,7 +85,7 @@ class VIC3FFCS_IntercomDialog {
             w = QUOTE((1.15/0.8)*0.050*SafeZoneH * 4/3);
             h = QUOTE((1.15/0.8)*0.050*SafeZoneH);
             text = "";
-            onMouseButtonUp = QUOTE(_this call FUNC(vic3ffcsOnVolumeKnobPress));
+            onMouseButtonUp = QUOTE(call FUNC(vic3ffcsOnVolumeKnobPress));
             toolTip = ECSTRING(sys_radio,ui_ChangeVolume);
         END_CONTROL
 
@@ -95,7 +95,7 @@ class VIC3FFCS_IntercomDialog {
             w = QUOTE((1.15/0.8)*0.050*SafeZoneH * 4/3);
             h = QUOTE((1.15/0.8)*0.050*SafeZoneH);
             text = "";
-            onMouseButtonUp = QUOTE(_this call FUNC(vic3ffcsOnWorkKnobPress));
+            onMouseButtonUp = QUOTE(call FUNC(vic3ffcsOnWorkKnobPress));
             toolTip = QUOTE(Select transmitting radio);
         END_CONTROL
     };

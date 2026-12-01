@@ -36,7 +36,7 @@ if (_newIntercomPos != _intercomPos) then {
     };
 
     private _voiceActivation = false;
-    if ((_newIntercomPos == 1) || {_newIntercomPos == 2}) then {
+    if ((_newIntercomPos == 1) || _newIntercomPos == 2) then {
         _voiceActivation = true;
     } else {
         if (_newIntercomPos == 3) then {

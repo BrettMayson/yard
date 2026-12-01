@@ -26,8 +26,8 @@ private _buttonFunction = format ["%1_fnc_%2_%3", QUOTE(ADDON), _currentState, _
 //diag_log text format["EDIT: %1", GET_STATE("editEntry")];
 if (!GET_STATE("editEntry")) then {
     //diag_log text format["trying: %1", _buttonFunction];
-    _this call (missionNamespace getVariable [_buttonFunction, FUNC(defaultButtonHandler)]);
+    call (missionNamespace getVariable [_buttonFunction, FUNC(defaultButtonHandler)]);
 } else {
     //diag_log text format["doing: %1", _buttonFunction];
-    _this call FUNC(defaultButtonHandler);
+    call FUNC(defaultButtonHandler);
 };

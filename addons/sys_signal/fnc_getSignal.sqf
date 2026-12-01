@@ -20,7 +20,7 @@
  */
 
 if (!isNil QGVAR(customSignalFunc)) exitWith {
-    _this call GVAR(customSignalFunc);
+    call GVAR(customSignalFunc);
 };
 
-_this call FUNC(getSignalCore)
+call FUNC(getSignalCore)

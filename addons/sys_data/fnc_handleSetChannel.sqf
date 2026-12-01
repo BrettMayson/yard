@@ -65,4 +65,4 @@ if (hasInterface) then {
         [_fnc, [_radioId, _keyedRadios]] call CBA_fnc_execNextFrame;
     };
 };
-_this call FUNC(handleSetData);
+call FUNC(handleSetData);

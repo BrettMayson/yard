@@ -43,7 +43,7 @@ private _intercomAction = [
         } forEach _intercomNames;
         _intercomAvailable
     },
-    {_this call FUNC(intercomChildrenActions)},
+    {call FUNC(intercomChildrenActions)},
     [],
     [0, 0, 0],
     2,

@@ -27,14 +27,14 @@
     private _stance = toLower (stance acre_player);
 
     // Hide antenna display if not applicable (in vehicle or other invalid stance or no radio)
-    if (_stance == "" || {_stance == "undefined"} || {ACRE_ACTIVE_RADIO == ""}) exitWith {
+    if (_stance == "" || _stance == "undefined" || {ACRE_ACTIVE_RADIO == ""}) exitWith {
         FNC_SETANTENNAELEVATIONTEXT("");
         GVAR(stanceCache) = "";
     };
 
     // Collect data from antenna direction
     private _antennaDirection = "_straight";
-    if (acre_player getVariable [QEGVAR(sys_core,antennaDirUp), false] || {EGVAR(sys_core,automaticAntennaDirection) && {_stance != "stand"}}) then {
+    if (acre_player getVariable [QEGVAR(sys_core,antennaDirUp), false] || {EGVAR(sys_core,automaticAntennaDirection) && _stance != "stand"}) then {
         _antennaDirection = "_bend";
     };
 

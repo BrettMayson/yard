@@ -20,9 +20,9 @@ params ["_text", ["_iconOrSize", -1]]; // -1 if not supplied, must set default v
 if (isClass (configFile >> "CfgPatches" >> "ace_common")) then {
     // If second argument is string, use picture, otherwise text
     if (_iconOrSize isEqualType "") then {
-        _this call ace_common_fnc_displayTextPicture;
+        call ace_common_fnc_displayTextPicture;
     } else {
-        _this call ace_common_fnc_displayTextStructured;
+        call ace_common_fnc_displayTextStructured;
     };
 } else {
     // Just show text

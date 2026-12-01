@@ -148,7 +148,7 @@ if (_knobPosition != _newKnobPosition) then {
                         private _channel = _channels select _currentChannel;
                         private _freq = HASH_GET(_channel,"frequencyRX");
 
-                        if (_freq < 69 && _knobPosition > 0 && _knobPosition < 15 && !(_knobPosition == 1 and {_currentChannel == 12 })) then {
+                        if (_freq < 69 && _knobPosition > 0 && _knobPosition < 15 && !(_knobPosition == 1 and _currentChannel == 12)) then {
                             [_radioId, "setOnOffState", 1] call EFUNC(sys_data,dataEvent);
                         };
 

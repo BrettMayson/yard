@@ -53,4 +53,4 @@ if (isNil "_connectorData") then {
     };
 } forEach (getArray(_parentComponentClass >> "defaultComponents"));
 
-_this call EFUNC(sys_data,handleSetData);
+call EFUNC(sys_data,handleSetData);

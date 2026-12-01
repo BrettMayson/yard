@@ -18,10 +18,10 @@
 
 private ["_ret"];
 if (IS_HASH(_this)) then {
-    _ret = _this call FUNC(_hashSerialize);
+    _ret = call FUNC(_hashSerialize);
 } else {
     if (IS_ARRAY(_this)) then {
-        _ret = _this call FUNC(_arraySerialize);
+        _ret = call FUNC(_arraySerialize);
     } else {
         _ret = _this;
     };

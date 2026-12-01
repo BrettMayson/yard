@@ -41,7 +41,7 @@ private _foundRadios = [];
                     PUSH(_matches,_radioId2);
                 };
             };
-            if (_isAvailable && {_quick}) exitWith {};
+            if (_isAvailable && _quick) exitWith {};
         } forEach _list2;
         if (_matches isNotEqualTo []) then {
             if (_quick) then {
