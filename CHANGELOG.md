@@ -6,6 +6,8 @@ All notable changes to YARD are documented in this file. The format is based on 
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-05
+
 ### Added
 
 - **Voice quality** server setting (YARD Voice Server): Low, Standard, High or Highest (24 to 56 kbit/s per speaker).
@@ -14,6 +16,12 @@ All notable changes to YARD are documented in this file. The format is based on 
 ### Changed
 
 - Voice is clearer: it's sent at 40 kbit/s with the full audio range by default (*High*). Before, it was 24 kbit/s, which often meant only up to 8 kHz.
+
+### Fixed
+
+- The AN/PRC-148's alternate display showed the receive CTCSS tone as the transmit tone too.
+- `acre_api_fnc_babelAddLanguageType` accepted an empty language name.
+- `acre_sys_components_fnc_sendComponentMessage`, used by mods to message a connected component, failed with a script error.
 
 ## [3.0.3] - 2026-11-30
 
