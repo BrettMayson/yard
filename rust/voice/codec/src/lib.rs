@@ -42,11 +42,61 @@ impl From<opusic_c::ErrorCode> for CodecError {
     }
 }
 
-/// Encoder settings. The defaults suit game chat: speech-tuned, 24 kbps VBR, FEC for 10% loss,
-/// DTX so silence costs almost nothing.
+/// Voice quality presets: bitrate and how much of the audio range is kept. Every preset stays in
+/// Opus's speech modes (SILK or hybrid), which carry the in-band FEC that recovers lost packets.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum VoiceQuality {
+    /// 24 kbps, up to 12 kHz: for poor connections.
+    Low,
+    /// 32 kbps, full range.
+    Standard,
+    /// 40 kbps, full range.
+    #[default]
+    High,
+    /// 56 kbps, full range.
+    Highest,
+}
+
+impl VoiceQuality {
+    pub const ALL: [Self; 4] = [Self::Low, Self::Standard, Self::High, Self::Highest];
+
+    /// From the setting's index (0 = low … 3 = highest).
+    #[must_use]
+    pub fn from_index(index: u8) -> Option<Self> {
+        Self::ALL.get(usize::from(index)).copied()
+    }
+
+    /// Target bitrate, bits/s.
+    #[must_use]
+    pub fn bitrate(self) -> u32 {
+        match self {
+            Self::Low => 24_000,
+            Self::Standard => 32_000,
+            Self::High => 40_000,
+            Self::Highest => 56_000,
+        }
+    }
+
+    /// Whether the encoder may use the full audio range (20 kHz), not just up to 12 kHz.
+    #[must_use]
+    pub fn fullband(self) -> bool {
+        !matches!(self, Self::Low)
+    }
+
+    fn max_bandwidth(self) -> Bandwidth {
+        if self.fullband() {
+            Bandwidth::Full
+        } else {
+            Bandwidth::Superwide
+        }
+    }
+}
+
+/// Encoder settings. The defaults suit game chat: speech-tuned, [`VoiceQuality::High`] VBR, FEC
+/// for 10% loss, DTX so silence costs almost nothing.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct EncoderConfig {
-    pub bitrate: u32,
+    pub quality: VoiceQuality,
     pub frame_ms: u32,
     pub fec: bool,
     /// Percentage of packet loss to optimise FEC for.
@@ -59,7 +109,7 @@ pub struct EncoderConfig {
 impl Default for EncoderConfig {
     fn default() -> Self {
         Self {
-            bitrate: 24_000,
+            quality: VoiceQuality::default(),
             frame_ms: FRAME_MS,
             fec: true,
             expected_loss: 10,
@@ -98,7 +148,7 @@ impl VoiceEncoder {
         }
         let mut encoder = Encoder::new(Channels::Mono, SampleRate::Hz48000, Application::Voip)?;
         encoder.set_signal(Signal::Voice)?;
-        encoder.set_bitrate(Bitrate::Value(config.bitrate))?;
+        encoder.set_bitrate(Bitrate::Value(config.quality.bitrate()))?;
         encoder.set_vbr(true)?;
         encoder.set_complexity(config.complexity.min(10))?;
         encoder.set_inband_fec(if config.fec {
@@ -108,9 +158,7 @@ impl VoiceEncoder {
         })?;
         encoder.set_packet_loss(config.expected_loss.min(100))?;
         encoder.set_dtx(config.dtx)?;
-        // 12 kHz of audio bandwidth is plenty for speech, and staying out of fullband keeps
-        // Opus in its speech modes (SILK/hybrid), which are the ones that carry in-band FEC.
-        encoder.set_max_bandwidth(Bandwidth::Superwide)?;
+        encoder.set_max_bandwidth(config.quality.max_bandwidth())?;
         Ok(Self {
             encoder,
             frame_samples: config.frame_samples(),
@@ -141,8 +189,11 @@ impl VoiceEncoder {
         Ok(self.encoder.set_packet_loss(percent.min(100))?)
     }
 
-    pub fn set_bitrate(&mut self, bitrate: u32) -> Result<(), CodecError> {
-        Ok(self.encoder.set_bitrate(Bitrate::Value(bitrate))?)
+    /// Changes the bitrate and audio range; takes effect from the next frame.
+    pub fn set_quality(&mut self, quality: VoiceQuality) -> Result<(), CodecError> {
+        self.encoder
+            .set_bitrate(Bitrate::Value(quality.bitrate()))?;
+        Ok(self.encoder.set_max_bandwidth(quality.max_bandwidth())?)
     }
 
     /// Call at the start of a new talk spurt.

@@ -2,8 +2,8 @@
 //!
 //! The pieces are device-free and testable on their own:
 //!
-//! - [`Transmitter`]: microphone frames → transmission start/stop + Opus packets, with voice
-//!   activation and push-to-talk.
+//! - [`Transmitter`]: microphone frames → transmission start/stop + Opus packets, with noise
+//!   suppression, automatic gain control, voice activation and push-to-talk.
 //! - [`Mixer`]: server messages + voice datagrams → one stereo frame per period, through a
 //!   [`Renderer`] that decides how each stream sounds.
 //! - [`Resampler`]: device rate ↔ 48 kHz.
@@ -11,6 +11,7 @@
 //! With the `devices` feature, [`VoiceSession`] wires them to real audio devices.
 
 mod activation;
+mod agc;
 mod denoise;
 #[cfg(feature = "devices")]
 mod device;
@@ -26,6 +27,7 @@ mod transmit;
 pub use activation::{
     ActivationConfig, ActivationMode, SPEECH_FRAMES, SPEECH_OPEN, VoiceGate, level_db,
 };
+pub use agc::{Agc, AgcConfig};
 pub use denoise::{Denoiser, NoiseConfig};
 #[cfg(feature = "devices")]
 pub use device::{AudioDevice, DeviceCallback, DeviceEvent, DeviceList, list_devices};

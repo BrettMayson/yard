@@ -6,6 +6,15 @@ All notable changes to YARD are documented in this file. The format is based on 
 
 ## [Unreleased]
 
+### Added
+
+- **Voice quality** server setting (YARD Voice Server): Low, Standard, High or Highest (24 to 56 kbit/s per speaker).
+- Automatic gain control, on by default, with settings for its target level and maximum boost (YARD addon options).
+
+### Changed
+
+- Voice is clearer: it's sent at 40 kbit/s with the full audio range by default (*High*). Before, it was 24 kbit/s, which often meant only up to 8 kHz.
+
 ## [3.0.3] - 2026-11-30
 
 ### Fixed

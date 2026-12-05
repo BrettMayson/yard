@@ -109,6 +109,38 @@
     {[] call FUNC(applyVoiceSettings)}
 ] call CBA_fnc_addSetting;
 
+// Automatic gain control: evens out the microphone level while speaking. Voice activation
+// still compares the level before it with its thresholds.
+[
+    QGVAR(agc),
+    "CHECKBOX",
+    [localize LSTRING(agc_displayName), localize LSTRING(agc_description)],
+    "YARD",
+    true,
+    false,
+    {[] call FUNC(applyVoiceSettings)}
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(agcTarget),
+    "SLIDER",
+    [localize LSTRING(agcTarget_displayName), localize LSTRING(agcTarget_description)],
+    "YARD",
+    [-30, -10, -20, 0],
+    false,
+    {[] call FUNC(applyVoiceSettings)}
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(agcMaxGain),
+    "SLIDER",
+    [localize LSTRING(agcMaxGain_displayName), localize LSTRING(agcMaxGain_description)],
+    "YARD",
+    [0, 30, 15, 0],
+    false,
+    {[] call FUNC(applyVoiceSettings)}
+] call CBA_fnc_addSetting;
+
 // How long a push-to-talk keeps transmitting after it's released, so the last word isn't cut
 // off. acre_api_fnc_setPTTDelay still overrides it.
 [
@@ -185,6 +217,27 @@ if (hasInterface) then {
     1,
     {},
     true
+] call CBA_fnc_addSetting;
+
+// Voice quality: a server setting, so every player sends at the same quality. Changes apply
+// from the next word.
+[
+    QGVAR(voiceQuality),
+    "LIST",
+    [localize LSTRING(voiceQuality_displayName), localize LSTRING(voiceQuality_description)],
+    localize LSTRING(voiceServerCategory),
+    [
+        [0, 1, 2, 3],
+        [
+            localize LSTRING(voiceQuality_low),
+            localize LSTRING(voiceQuality_standard),
+            localize LSTRING(voiceQuality_high),
+            localize LSTRING(voiceQuality_highest)
+        ],
+        2
+    ],
+    1,
+    {[] call FUNC(applyVoiceSettings)}
 ] call CBA_fnc_addSetting;
 
 [

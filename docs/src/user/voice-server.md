@@ -31,10 +31,27 @@ Or as environment variables for the Arma server process, which take priority: `Y
 
 Changing either needs a mission restart.
 
+## Voice quality
+
+**Voice quality** (same page, server setting) sets how much bandwidth each speaker's voice uses. Every player sends at the server's setting, and changes apply from the next word, without a restart.
+
+| Setting | Bitrate per speaker | Audio range |
+| --- | --- | --- |
+| Low | 24 kbit/s | up to 12 kHz (often 8 kHz) |
+| Standard | 32 kbit/s | full (20 kHz) |
+| **High** (default) | 40 kbit/s | full (20 kHz) |
+| Highest | 56 kbit/s | full (20 kHz) |
+
+All of them keep the packet-loss recovery that hides a lost packet now and then. Choose *Low* if players with poor connections break up.
+
+```sqf
+force acre_sys_core_voiceQuality = 2; // 0 Low, 1 Standard, 2 High, 3 Highest
+```
+
 ## Troubleshooting
 
 - **RPT: `no voice server address set`**: set *Public address*.
 - **RPT: `starting the voice server on UDP …`**: the port is in use (another Arma server on this machine? give each its own port) or not allowed.
 - **Players see *not connected to the voice server***: the port isn't reachable from outside (firewall, router), or *Public address* is wrong.
 
-Bandwidth is roughly 25 kbit/s per speaker per listener while they talk, nothing while silent. Logs: `yard_ext.log` (set `YARD_LOG=debug` for more).
+Bandwidth is roughly the voice quality's bitrate (40 kbit/s at *High*), plus packet overhead, per speaker per listener while they talk, and nothing while silent. Logs: `yard_ext.log` (set `YARD_LOG=debug` for more).

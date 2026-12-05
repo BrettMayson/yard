@@ -4,12 +4,13 @@
 
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
-use acre2_voice_codec::{CodecError, EncoderConfig, VoiceEncoder};
+use acre2_voice_codec::{CodecError, EncoderConfig, VoiceEncoder, VoiceQuality};
 use acre2_voice_proto::{Target, TxId, datagram::flags};
 use bytes::Bytes;
 
 use super::{
-    activation::{ActivationConfig, SPEECH_FRAMES, VoiceGate, level_db},
+    activation::{ActivationConfig, SPEECH_FRAMES, SPEECH_OPEN, VoiceGate, level_db},
+    agc::{Agc, AgcConfig},
     denoise::{Denoiser, NoiseConfig},
 };
 
@@ -47,6 +48,7 @@ pub enum TxAction {
 #[allow(clippy::struct_excessive_bools)]
 pub struct Transmitter {
     encoder: VoiceEncoder,
+    quality: VoiceQuality,
     frame_ms: u32,
     gate: VoiceGate,
     direct: Option<Outgoing>,
@@ -65,7 +67,8 @@ pub struct Transmitter {
     mic_open: bool,
     noise: NoiseConfig,
     denoiser: Denoiser,
-    /// The frame being processed, after the noise filter.
+    agc: Agc,
+    /// The frame being processed, after the noise filter and gain control.
     filtered: Vec<f32>,
     speech: f32,
     /// The last frames before talking started, while speech detection is on: it needs a few
@@ -79,6 +82,7 @@ impl Transmitter {
     pub fn new(encoder: EncoderConfig, activation: ActivationConfig) -> Result<Self, CodecError> {
         Ok(Self {
             frame_ms: encoder.frame_ms,
+            quality: encoder.quality,
             encoder: VoiceEncoder::new(encoder)?,
             gate: VoiceGate::new(activation),
             direct: None,
@@ -93,6 +97,7 @@ impl Transmitter {
             mic_open: false,
             noise: NoiseConfig::default(),
             denoiser: Denoiser::new(),
+            agc: Agc::new(AgcConfig::default()),
             filtered: Vec::new(),
             speech: 0.0,
             preroll: VecDeque::new(),
@@ -179,6 +184,37 @@ impl Transmitter {
         self.noise
     }
 
+    /// Changes the encoder's bitrate and audio range; takes effect from the next frame.
+    pub fn set_quality(&mut self, quality: VoiceQuality) -> Result<(), CodecError> {
+        if quality != self.quality {
+            self.encoder.set_quality(quality)?;
+            self.quality = quality;
+        }
+        Ok(())
+    }
+
+    #[must_use]
+    pub fn quality(&self) -> VoiceQuality {
+        self.quality
+    }
+
+    /// Sets automatic gain control. The level voice activation compares with its thresholds is
+    /// measured before it, so they keep their meaning.
+    pub fn set_agc(&mut self, config: AgcConfig) {
+        self.agc.set_config(config);
+    }
+
+    #[must_use]
+    pub fn agc(&self) -> AgcConfig {
+        self.agc.config()
+    }
+
+    /// Gain automatic gain control is applying, dB (0 while off).
+    #[must_use]
+    pub fn agc_gain_db(&self) -> f32 {
+        self.agc.gain_db()
+    }
+
     /// Speech probability of the last frame (0 while the filter is off).
     #[must_use]
     pub fn speech_probability(&self) -> f32 {
@@ -190,7 +226,7 @@ impl Transmitter {
         self.muted = muted;
     }
 
-    /// Level of the last frame, in dBFS (after noise suppression, if on).
+    /// Level of the last frame, in dBFS (after noise suppression, if on; before gain control).
     #[must_use]
     pub fn level_db(&self) -> f32 {
         self.level_db
@@ -221,6 +257,14 @@ impl Transmitter {
             None
         };
         self.level_db = level_db(&self.filtered);
+        // What steers gain control: speech, when the filter can tell; otherwise anything at
+        // least as loud as voice activation's closing level.
+        let is_speech = match speech {
+            Some(p) => p >= SPEECH_OPEN,
+            None => self.level_db >= self.gate.config().close_db,
+        };
+        self.agc
+            .process(&mut self.filtered, is_speech, self.frame_ms);
         let direct_open = self.gate.direct_open(
             self.level_db,
             speech.filter(|_| self.noise.speech_gate),

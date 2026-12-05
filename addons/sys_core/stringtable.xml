@@ -316,6 +316,24 @@
             <Chinesesimp>用右耳收听无线电</Chinesesimp>
             <Turkish>Telsiz Sağ Kulak (Aktif Telsiz)</Turkish>
         </Key>
+        <Key ID="STR_ACRE_sys_core_agcMaxGain_description">
+            <English>The most automatic gain control may turn up a quiet microphone, in dB. Lower it if it brings up too much of the room around you.</English>
+        </Key>
+        <Key ID="STR_ACRE_sys_core_agcMaxGain_displayName">
+            <English>Gain control maximum boost</English>
+        </Key>
+        <Key ID="STR_ACRE_sys_core_agcTarget_description">
+            <English>How loud automatic gain control aims to make your speech, in dBFS. Raise it if others find you quiet, lower it if you sound loud or harsh.</English>
+        </Key>
+        <Key ID="STR_ACRE_sys_core_agcTarget_displayName">
+            <English>Gain control target level</English>
+        </Key>
+        <Key ID="STR_ACRE_sys_core_agc_description">
+            <English>Evens out your microphone level while you speak: a quiet microphone is turned up and a loud one down, so others hear you at a steady volume. It only adjusts on speech, not on background noise.</English>
+        </Key>
+        <Key ID="STR_ACRE_sys_core_agc_displayName">
+            <English>Automatic gain control</English>
+        </Key>
         <Key ID="STR_ACRE_sys_core_antennaDirection_displayName">
             <English>Ignore Antenna Direction</English>
             <Czech>Ignorovat orientaci antény</Czech>
@@ -747,6 +765,24 @@
         </Key>
         <Key ID="STR_ACRE_sys_core_voicePort_displayName">
             <English>Voice port (UDP)</English>
+        </Key>
+        <Key ID="STR_ACRE_sys_core_voiceQuality_description">
+            <English>How much bandwidth each speaker's voice uses. Higher sounds clearer; Low suits players on poor connections. Low: 24 kbps, Standard: 32 kbps, High: 40 kbps, Highest: 56 kbps (per speaker).</English>
+        </Key>
+        <Key ID="STR_ACRE_sys_core_voiceQuality_displayName">
+            <English>Voice quality</English>
+        </Key>
+        <Key ID="STR_ACRE_sys_core_voiceQuality_high">
+            <English>High</English>
+        </Key>
+        <Key ID="STR_ACRE_sys_core_voiceQuality_highest">
+            <English>Highest</English>
+        </Key>
+        <Key ID="STR_ACRE_sys_core_voiceQuality_low">
+            <English>Low</English>
+        </Key>
+        <Key ID="STR_ACRE_sys_core_voiceQuality_standard">
+            <English>Standard</English>
         </Key>
         <Key ID="STR_ACRE_sys_core_voiceServerCategory">
             <English>YARD Voice Server</English>

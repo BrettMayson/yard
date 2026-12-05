@@ -22,6 +22,8 @@ Requires **CBA A3**.
 ## Voice
 
 - Voice activation with noise suppression and speech detection, or push-to-talk
+- Automatic gain control, so quiet and loud microphones come through at a steady volume
+- Full-range voice, with the quality set by the server
 - Pick your microphone and speakers in the addon options
 - A microphone test that suggests voice activation levels
 - A mute key, a push-to-talk release delay, and hearing yourself on your other radios

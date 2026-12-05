@@ -21,6 +21,9 @@ YARD uses your system's default microphone and output device unless you pick oth
 - **Voice activation open / close level**: direct speech starts when your microphone gets louder than the open level, and stops a moment after it drops below the close level.
 - **Noise suppression** (on by default): removes steady background noise, such as fans, hum and room noise, from your microphone before it's sent.
 - **Voice activation: speech only** (on by default): voice activation only opens on sound that seems to be speech, so typing, mouse clicks and other loud noises don't transmit. Push-to-talk keys are not affected.
+- **Automatic gain control** (on by default): evens out your level while you speak, turning a quiet microphone up and a loud one down, so others hear you at a steady volume. It only adjusts on speech, so it doesn't bring up background noise between words. Voice activation still uses your microphone's own level, so the open and close levels don't need changing.
+  - **Gain control target level** (-20 dBFS by default): how loud it aims to make your speech. Raise it if others find you quiet.
+  - **Gain control maximum boost** (15 dB by default): the most it turns a quiet microphone up. Lower it if it brings up too much of the room around you.
 - **Push-to-talk release delay** (0.2 s by default): how long any push-to-talk key (direct, radio, intercom, Zeus, god mode) keeps transmitting after you let go, so the end of your last word isn't cut off.
 - **Hear yourself on other radios** (on by default): while you transmit, your other radios tuned to the same channel play your own voice, and so do loudspeaker radios near you. The radio you're transmitting on doesn't.
 

@@ -11,11 +11,12 @@ use acre2_dsp::positional::{CurveModel, Listener, from_arma};
 use acre2_voice_client::{
     Client, ConnectionStats,
     audio::{
-        ActivationConfig, ActivationMode, MicMonitor, NoiseConfig, Outgoing, SessionConfig,
-        SessionEvent, VoiceSession, list_devices,
+        ActivationConfig, ActivationMode, AgcConfig, MicMonitor, NoiseConfig, Outgoing,
+        SessionConfig, SessionEvent, VoiceSession, list_devices,
     },
     parse_fingerprint,
 };
+use acre2_voice_codec::VoiceQuality;
 use acre2_voice_proto::{
     ChannelKey, ExtraPosition, PeerId, PositionRole, ServerMsg, Target, Token, TxId,
 };
@@ -34,6 +35,9 @@ use crate::{
 struct Wanted {
     activation: ActivationConfig,
     noise: NoiseConfig,
+    /// Set by the server (`vox:quality`).
+    quality: VoiceQuality,
+    agc: AgcConfig,
     input: Option<String>,
     output: Option<String>,
     direct: Option<(Outgoing, Meta)>,
@@ -103,6 +107,10 @@ impl State {
             t.set_exclusive(true);
             t.set_activation(self.wanted.activation);
             t.set_noise(self.wanted.noise);
+            t.set_agc(self.wanted.agc);
+            if let Err(e) = t.set_quality(self.wanted.quality) {
+                tracing::warn!(error = %e, "setting the voice quality");
+            }
             t.set_direct_ptt(self.wanted.direct_ptt);
             t.set_muted(self.wanted.muted);
             t.set_direct(self.wanted.direct.as_ref().map(|(o, _)| o.clone()));
@@ -499,6 +507,36 @@ fn vox_noise(suppress: bool, speech_detection: bool) {
     }
 }
 
+/// `["vox:quality", [preset]]`: the encoder's bitrate and audio range, from the server's
+/// setting: 0 low (24 kbps, 12 kHz), 1 standard (32 kbps), 2 high (40 kbps), 3 highest (56 kbps).
+fn vox_quality(preset: u8) -> Result<(), String> {
+    let quality =
+        VoiceQuality::from_index(preset).ok_or_else(|| format!("unknown preset {preset}"))?;
+    let mut st = state();
+    st.wanted.quality = quality;
+    if let Some(s) = &st.session {
+        s.transmitter()
+            .set_quality(quality)
+            .map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
+/// `["vox:agc", [enabled, targetDb, maxGainDb]]`: automatic gain control, which brings our
+/// speech to `targetDb` (dBFS) by boosting at most `maxGainDb`.
+fn vox_agc(enabled: bool, target_db: f32, max_gain_db: f32) {
+    let agc = AgcConfig {
+        enabled,
+        target_db: target_db.clamp(-40.0, -6.0),
+        max_gain_db: max_gain_db.clamp(0.0, 30.0),
+    };
+    let mut st = state();
+    st.wanted.agc = agc;
+    if let Some(s) = &st.session {
+        s.transmitter().set_agc(agc);
+    }
+}
+
 /// `["vox:mute", [muted]]`: mutes our microphone (`localMute`).
 fn vox_mute(muted: bool) {
     let mut st = state();
@@ -825,7 +863,9 @@ pub fn groups() -> Vec<(&'static str, Group)> {
                 .command("settings", vox_settings)
                 .command("ptt", vox_ptt)
                 .command("mute", vox_mute)
-                .command("noise", vox_noise),
+                .command("noise", vox_noise)
+                .command("quality", vox_quality)
+                .command("agc", vox_agc),
         ),
         (
             "self",

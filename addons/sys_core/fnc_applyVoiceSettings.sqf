@@ -1,7 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: ACRE2Team
- * Applies the voice activation and audio device settings to the voice extension.
+ * Applies the voice activation, microphone filter, gain control, voice quality and audio device
+ * settings to the voice extension.
  *
  * Arguments:
  * None
@@ -28,6 +29,15 @@ private _close = (missionNamespace getVariable [QGVAR(voiceThresholdClose), -50]
         missionNamespace getVariable [QGVAR(speechDetection), true]
     ]
 ] call EFUNC(sys_io,ext);
+[
+    "vox:agc",
+    [
+        missionNamespace getVariable [QGVAR(agc), true],
+        missionNamespace getVariable [QGVAR(agcTarget), -20],
+        missionNamespace getVariable [QGVAR(agcMaxGain), 15]
+    ]
+] call EFUNC(sys_io,ext);
+["vox:quality", [missionNamespace getVariable [QGVAR(voiceQuality), 2]]] call EFUNC(sys_io,ext);
 ["tx:loopback", [missionNamespace getVariable [QGVAR(selfHearing), true]]] call EFUNC(sys_io,ext);
 
 private _devices = [
