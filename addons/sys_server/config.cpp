@@ -15,13 +15,3 @@ class CfgPatches {
 
 #include "CfgEventHandlers.hpp"
 
-// Clients ask the server for their voice server join token. The server identifies the caller
-// itself (remoteExecutedOwner).
-class CfgRemoteExec {
-    class Functions {
-        class DFUNC(requestVoiceToken) {
-            allowedTargets = 2;
-        };
-    };
-};
-

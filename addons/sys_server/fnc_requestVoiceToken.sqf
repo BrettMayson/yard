@@ -1,24 +1,24 @@
 #include "script_component.hpp"
 /*
  * Author: ACRE2Team
- * A client asks for a voice server join token (via remoteExecCall). The caller is identified
- * from remoteExecutedOwner, never from arguments, so nobody can get someone else's token.
+ * A client asks for a voice server join token (server event). The token is for the player with the
+ * given owner ID and is only sent to that client, so nobody can get someone else's token.
  *
  * Arguments:
- * None
+ * 0: Owner ID of the client <NUMBER>
  *
  * Return Value:
  * None
  *
  * Example:
- * [] remoteExecCall ["acre_sys_server_fnc_requestVoiceToken", 2]
+ * ["acre_sys_server_requestVoiceToken", [clientOwner]] call CBA_fnc_serverEvent
  *
  * Public: No
  */
 
 if (!isServer) exitWith {};
 
-private _owner = remoteExecutedOwner;
+params [["_owner", 0, [0]]];
 if (_owner == 0) exitWith {};
 
 private _user = (allUsers apply {getUserInfo _x}) select {(_x select 1) == _owner};

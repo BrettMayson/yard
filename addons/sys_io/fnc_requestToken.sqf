@@ -1,8 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: ACRE2Team
- * Asks the server for a voice server join token. The server identifies the caller itself
- * (remoteExecutedOwner), so a client can only ever get a token for its own player.
+ * Asks the server for a voice server join token. A CBA event rather than remoteExec, which missions
+ * can block with CfgRemoteExec.
  *
  * Arguments:
  * None
@@ -18,4 +18,4 @@
 
 GVAR(lastTokenRequest) = diag_tickTime;
 TRACE_1("requesting voice token",clientOwner);
-[] remoteExecCall [QEFUNC(sys_server,requestVoiceToken), 2];
+[QEGVAR(sys_server,requestVoiceToken), [clientOwner]] call CBA_fnc_serverEvent;

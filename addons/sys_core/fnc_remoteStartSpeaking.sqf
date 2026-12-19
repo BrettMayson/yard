@@ -146,9 +146,11 @@ private _result = false;
             if (_speakingType == SPEAKING_TYPE_GOD) then { // God Mode
                 GVAR(godSpeakers) pushBack _speakingId;
             } else { // Direct / Intercom / Spectate / Zeus / Unknown
-                if (_unit call FUNC(inRange)) then {
-                    GVAR(speakers) pushBack _unit;
-                };
+                // The voice server only announces speakers we can hear. Don't check the range here: a Zeus
+                // speaking from the camera is announced before their camera position arrives. The speaking
+                // loop checks the range continuously.
+                GVAR(speakers) pushBack _unit;
+                ["speaker:mute", [_speakingId, false]] call EFUNC(sys_io,ext); // lift distance muting now
             };
             TRACE_1("REMOVING FROM RADIO MICS LIST",GVAR(keyedMicRadios));
             REM(GVAR(keyedMicRadios),_unit);
