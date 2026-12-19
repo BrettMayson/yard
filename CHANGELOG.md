@@ -21,6 +21,11 @@ All notable changes to YARD are documented in this file. The format is based on 
 - Swimmers at the surface were cut off when a wave trough took them below sea level.
 - After overlapping transmissions, radios skipped the end sound and the next transmission's start sound.
 - Wrong lower frequency limits in the ACE Arsenal for the BF-888S, SEM 52 SL and SEM 70, and a wrong upper limit for the BF-888S.
+- Vehicle rack radios stopped working, or stayed listed after walking away, when a player respawned or switched units while their old body or unit was still in a vehicle.
+- Changing a radio's channel while someone was transmitting reset their language to the default one (Babel).
+- The intercom push-to-talk wasn't stopped when switching seats.
+- Radios added to a container with `acre_sys_server_fnc_addComponentCargo` were never created.
+- Some API functions (e.g. `acre_api_fnc_getVehicleRacks`, `acre_api_fnc_getMountedRackRadio`) returned nothing instead of an empty or `false` value when they failed.
 
 ## [3.1.0] - 2026-12-05
 
