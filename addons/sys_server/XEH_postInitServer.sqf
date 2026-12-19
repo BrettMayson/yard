@@ -17,6 +17,8 @@ ACRE_SERVER_INIT = true;
 [QGVAR(openRadioCheck), {call FUNC(openRadioCheckRequest)}] call CALLSTACK(CBA_fnc_addEventHandler);
 [QGVAR(openRadioUpdate), {call FUNC(openRadioUpdateState)}] call CALLSTACK(CBA_fnc_addEventHandler);
 
+[QGVAR(requestVoiceToken), {call FUNC(requestVoiceToken)}] call CBA_fnc_addEventHandler;
+
 publicVariable "ACRE_SERVER_INIT";
 
 ACRE_FULL_SERVER_VERSION = QUOTE(VERSION_STR);

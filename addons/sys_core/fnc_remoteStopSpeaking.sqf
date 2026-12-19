@@ -33,8 +33,9 @@ if (IS_STRING(_speakingId)) then { _speakingId = parseNumber _speakingId; };
 
         // Reason: When two players are using a rack simultaneously. It can happen when transmitting through a rack and quickly receiving a
         // transmission, that the other users do not receive it since ACRE_BROADCASTING_RADIOID does not reset immediately. Adding these lines
-        // ensures that the ACRE_BROADCASTING_RADIOID is reset.
-        if (_radioId == ACRE_BROADCASTING_RADIOID) then {
+        // ensures that the ACRE_BROADCASTING_RADIOID is reset. Not while we hold our own PTT: releasing the key needs the radio ID
+        // to stop the transmission.
+        if (_radioId == ACRE_BROADCASTING_RADIOID && {!GVAR(pttKeyDown)}) then {
             ACRE_BROADCASTING_RADIOID = "";
         };
 

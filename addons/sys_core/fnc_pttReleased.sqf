@@ -21,9 +21,13 @@
 params ["_name", "_code", ["_args", []]];
 
 private _presses = GVAR(pttPresses) getOrDefault [_name, 0];
+// Timed with diag_tickTime, not CBA_fnc_waitAndExecute: that runs on CBA_missionTime, which can fail to
+// start on a client, and the key would never be released.
 [{
+    diag_tickTime >= _this select 4
+}, {
     params ["_name", "_presses", "_code", "_args"];
     if ((GVAR(pttPresses) getOrDefault [_name, 0]) == _presses) then {
         _args call _code;
     };
-}, [_name, _presses, _code, _args], ACRE_PTT_RELEASE_DELAY] call CBA_fnc_waitAndExecute;
+}, [_name, _presses, _code, _args, diag_tickTime + ACRE_PTT_RELEASE_DELAY]] call CBA_fnc_waitUntilAndExecute;

@@ -6,6 +6,14 @@ All notable changes to YARD are documented in this file. The format is based on 
 
 ## [Unreleased]
 
+### Fixed
+
+- Some players heard everyone without direction, distance or radio effects for a whole mission: they could get stuck in the briefing's audio mode.
+- Players couldn't connect to the voice server in missions that restrict remote execution (`CfgRemoteExec`).
+- A push-to-talk key held when a mission ended kept transmitting in the next mission.
+- Push-to-talk could stay on after the key was released, e.g. when the radio was gone or someone else stopped transmitting on the same shared radio.
+- Zeus speaking from the camera often couldn't be heard when their unit was far away.
+
 ## [3.1.0] - 2026-12-05
 
 ### Added

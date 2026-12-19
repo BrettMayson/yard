@@ -25,6 +25,12 @@ if (_version == "") exitWith {
 GVAR(initialized) = true;
 INFO_1("Voice extension %1 loaded.",_version);
 
+// The extension outlives missions. A key held when the last one ended never got its release, and
+// would otherwise keep transmitting in this one.
+["tx:stop_all"] call FUNC(ext);
+["vox:ptt", [false]] call FUNC(ext);
+["self:positions", [[]]] call FUNC(ext);
+
 #ifndef DEBUG_MODE_FULL
 if (!isMultiplayer) exitWith {};
 #endif

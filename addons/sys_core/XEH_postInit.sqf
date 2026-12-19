@@ -165,12 +165,18 @@ if (getClientStateNumber < 10) then { // Check before game has started (in brief
     GVAR(inBriefing) = true;
     ["settings:override", [true]] call EFUNC(sys_io,ext);
     [{
-        if (getClientStateNumber > 9 && {CBA_missionTime > 0}) then { // Briefing has been read AND Mission has started
+        // Briefing has been read AND mission has started. Not CBA_missionTime: on clients it waits for a
+        // single packet from the server, and if that's lost we'd stay in the briefing (no positional
+        // audio or radio effects) for the whole mission.
+        if (time > 0 && {getClientStateNumber > 9 || {!isNull findDisplay 46}}) then {
             GVAR(inBriefing) = false;
             ["settings:override", [false]] call EFUNC(sys_io,ext);
             [_this select 1] call CBA_fnc_removePerFrameHandler;
         };
     }, 0, []] call CBA_fnc_addPerFrameHandler;
+} else {
+    // The extension outlives missions: it may still have this on from a briefing we left.
+    ["settings:override", [false]] call EFUNC(sys_io,ext);
 };
 
 true

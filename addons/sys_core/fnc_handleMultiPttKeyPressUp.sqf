@@ -23,9 +23,11 @@ DFUNC(doHandleMultiPttKeyPressUp) = {
         GVAR(delayReleasePTT_Handle) = nil;
 
         if (GVAR(pttKeyDown)) then {
-            [_radioid, "handlePTTUp"] call EFUNC(sys_data,transEvent);
-            [_radioId] call FUNC(stopTransmission);
+            // Stop first: if the radio is gone (dropped, replaced) handlePTTUp can fail, and we'd
+            // keep transmitting.
             GVAR(pttKeyDown) = false;
+            [_radioId] call FUNC(stopTransmission);
+            [_radioId, "handlePTTUp"] call EFUNC(sys_data,transEvent);
             ["acre_broadcast"] call EFUNC(sys_list,hideHint);
         };
     } else {
