@@ -6,6 +6,8 @@ All notable changes to YARD are documented in this file. The format is based on 
 
 ## [Unreleased]
 
+## [3.1.1] - 2026-12-19
+
 ### Fixed
 
 - Some players heard everyone without direction, distance or radio effects for a whole mission: they could get stuck in the briefing's audio mode.
