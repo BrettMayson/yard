@@ -13,6 +13,14 @@ All notable changes to YARD are documented in this file. The format is based on 
 - A push-to-talk key held when a mission ended kept transmitting in the next mission.
 - Push-to-talk could stay on after the key was released, e.g. when the radio was gone or someone else stopped transmitting on the same shared radio.
 - Zeus speaking from the camera often couldn't be heard when their unit was far away.
+- With two radios on the same channel, both used the signal of whichever got its result first, ignoring the other one's antenna and sensitivity.
+- The first moment of a radio transmission had no signal quality, and changes in quality came one update late.
+- Radios could be reset to a new ID and default settings while someone still had them, e.g. after being missed for a moment when moved between containers, or when inside a vest in a backpack.
+- With the headset lowered, a radio got quieter with each person transmitting on it at the same time.
+- Voices could stay muffled or flicker after a wall or object was no longer in the way.
+- Swimmers at the surface were cut off when a wave trough took them below sea level.
+- After overlapping transmissions, radios skipped the end sound and the next transmission's start sound.
+- Wrong lower frequency limits in the ACE Arsenal for the BF-888S, SEM 52 SL and SEM 70, and a wrong upper limit for the BF-888S.
 
 ## [3.1.0] - 2026-12-05
 
