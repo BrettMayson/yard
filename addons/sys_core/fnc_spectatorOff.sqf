@@ -17,7 +17,9 @@
 
 if (ACRE_IS_SPECTATOR) then {
     ACRE_IS_SPECTATOR = false;
-    [QEGVAR(sys_server,onSetSpector), [GVAR(ts3id), 0, clientOwner]] call CALLSTACK(CBA_fnc_serverEvent);
+    if (GVAR(ts3id) != -1) then {
+        [QEGVAR(sys_server,onSetSpector), [GVAR(ts3id), 0, clientOwner]] call CALLSTACK(CBA_fnc_serverEvent);
+    };
     TRACE_1("spectatorOff",ACRE_IS_SPECTATOR);
 };
 
