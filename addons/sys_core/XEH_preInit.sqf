@@ -62,6 +62,7 @@ DGVAR(threadedExtFree) = [];
 DGVAR(nearRadios) = [];
 
 DGVAR(pttKeyDown) = false;
+DGVAR(pttRadioId) = ""; // The radio our PTT key is transmitting on
 
 DGVAR(speaking_cache_valid) = false;
 

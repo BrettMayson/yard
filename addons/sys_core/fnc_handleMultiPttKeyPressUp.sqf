@@ -38,8 +38,11 @@ DFUNC(doHandleMultiPttKeyPressUp) = {
 
 if (ACRE_ACTIVE_PTTKEY != -2) then {
     ACRE_ACTIVE_PTTKEY = -2;
-    if (ACRE_BROADCASTING_RADIOID != "") then {
-        GVAR(delayReleasePTT_Handle) = [DFUNC(doHandleMultiPttKeyPressUp), ACRE_PTT_RELEASE_DELAY, [ACRE_BROADCASTING_RADIOID, false]] call CBA_fnc_addPerFrameHandler;
+    // Only if this press started a transmission. ACRE_BROADCASTING_RADIOID can still be set from the last
+    // one, and a release for that would end the next transmission. A second one would replace this
+    // handle and leave the first running, ending every transmission from then on.
+    if (GVAR(pttKeyDown)) then {
+        GVAR(delayReleasePTT_Handle) = [DFUNC(doHandleMultiPttKeyPressUp), ACRE_PTT_RELEASE_DELAY, [GVAR(pttRadioId), false]] call CBA_fnc_addPerFrameHandler;
     };
 };
 
