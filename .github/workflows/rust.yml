@@ -6,10 +6,12 @@ on:
     - main
     paths:
     - 'rust/**'
+    - '.cargo/**'
     - '.github/workflows/rust.yml'
   pull_request:
     paths:
     - 'rust/**'
+    - '.cargo/**'
     - '.github/workflows/rust.yml'
 
 defaults:
@@ -92,6 +94,11 @@ jobs:
         cp target/${{ matrix.target }}/release/${{ matrix.ext }} dist/${{ matrix.ext_out }}
         cp target/${{ matrix.target }}/release/${{ matrix.server }} dist/
         cp voice/server/acre2_voice_server.example.toml dist/
+    - name: Check that the Visual C++ Redistributable isn't needed
+      if: runner.os == 'Windows'
+      shell: bash
+      run: |
+        if grep -aqi 'vcruntime140' dist/yard_x64.dll; then echo "::error::yard_x64.dll needs VCRUNTIME140.dll"; exit 1; fi
     - uses: actions/upload-artifact@v7
       with:
         name: yard-rust-${{ matrix.target }}
