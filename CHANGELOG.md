@@ -6,6 +6,13 @@ All notable changes to YARD are documented in this file. The format is based on 
 
 ## [Unreleased]
 
+## [3.1.2] - 2026-12-20
+
+### Fixed
+
+- The Windows extension didn't load on servers and PCs without the Visual C++ Redistributable (since 3.1.1).
+- Players who started spectating before they connected to the voice server weren't treated as spectators, and players not connected to voice could be treated as spectators instead.
+
 ## [3.1.1] - 2026-12-19
 
 ### Fixed
