@@ -67,6 +67,12 @@ jobs:
         if (Test-Path rust/target/release/yard.pdb) {
           Copy-Item rust/target/release/yard.pdb symbols/x64/yard_x64.pdb
         }
+    - name: Check that the Visual C++ Redistributable isn't needed
+      shell: bash
+      run: |
+        for f in yard_x64.dll extras/wav2b64.exe; do
+          if grep -aqi 'vcruntime140' "$f"; then echo "::error::$f needs VCRUNTIME140.dll"; exit 1; fi
+        done
     - name: Upload Artifact
       uses: actions/upload-artifact@v7
       with:

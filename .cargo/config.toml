@@ -1,0 +1,6 @@
+# In the repository root, not rust/, so it also applies to `cargo build --manifest-path rust/Cargo.toml`.
+
+# Link the C runtime statically: the extension has to load on machines without the Visual C++
+# Redistributable (VCRUNTIME140.dll), like many dedicated servers.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
