@@ -24,9 +24,11 @@ if (!isNull acre_player) then {
     acre_player setVariable [QGVAR(ts3id), _peerId, true];
 };
 
-// Spectators are tracked by peer ID on the server: move the registration to the new ID.
-if (ACRE_IS_SPECTATOR && _oldId != _peerId && {_oldId != -1}) then {
-    [QEGVAR(sys_server,onSetSpector), [_oldId, 0, clientOwner]] call CALLSTACK(CBA_fnc_serverEvent);
+// Spectating can start before the first voice connection. Only a reconnect has an old ID to remove.
+if (ACRE_IS_SPECTATOR && _oldId != _peerId) then {
+    if (_oldId != -1) then {
+        [QEGVAR(sys_server,onSetSpector), [_oldId, 0, clientOwner]] call CALLSTACK(CBA_fnc_serverEvent);
+    };
     [QEGVAR(sys_server,onSetSpector), [_peerId, 1, clientOwner]] call CALLSTACK(CBA_fnc_serverEvent);
 };
 
