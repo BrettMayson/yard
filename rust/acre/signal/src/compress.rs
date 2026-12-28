@@ -94,12 +94,18 @@ enum State {
     MatchNext(usize),
 }
 
+/// Up-front capacity for `out_len` bytes of output: `out_len` comes from the file, so reserve
+/// no more than the input could plausibly expand to and let the rest grow as data arrives.
+fn initial_capacity(src: &[u8], out_len: usize) -> usize {
+    out_len.min(src.len().saturating_mul(16)).min(64 << 20)
+}
+
 /// LZO1X decompression of exactly `out_len` bytes, as Mikero's variant used by the C++: the
 /// input length isn't known up front, so it returns how many input bytes it consumed.
 pub fn lzo1x(src: &[u8], out_len: usize) -> Result<(Vec<u8>, usize), DecompressError> {
     let mut input = Input { data: src, pos: 0 };
     let mut out = Output {
-        data: Vec::with_capacity(out_len),
+        data: Vec::with_capacity(initial_capacity(src, out_len)),
         limit: out_len,
     };
 
@@ -206,7 +212,7 @@ pub fn lzss(src: &[u8], out_len: usize) -> Result<(Vec<u8>, usize), DecompressEr
     const THRESHOLD: usize = 2;
 
     let mut input = Input { data: src, pos: 0 };
-    let mut out = Vec::with_capacity(out_len);
+    let mut out = Vec::with_capacity(initial_capacity(src, out_len));
     let mut text = [b' '; N];
     let mut r = N - F;
     let mut flags: u32 = 0;

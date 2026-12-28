@@ -14,8 +14,27 @@ pub enum WrpError {
     Truncated,
     #[error("unknown terrain file type {0:?}")]
     UnknownType([u8; 4]),
+    #[error("terrain grid {0}×{1} is empty or larger than {MAX_GRID}")]
+    BadSize(u32, u32),
+    #[error("terrain file is malformed")]
+    Malformed,
     #[error(transparent)]
     Decompress(#[from] DecompressError),
+}
+
+/// The largest grid side accepted (16384² elevations is 1 GiB). The sizes come from the file,
+/// and a larger one would only make the extension allocate until the game runs out of memory.
+pub const MAX_GRID: u32 = 16384;
+
+/// A quad tree deeper than this is malformed: real grid blocks are a few levels deep, and
+/// following one that never ends would overflow the stack.
+const MAX_TREE_DEPTH: u32 = 16;
+
+fn check_size(size: (u32, u32)) -> Result<(u32, u32), WrpError> {
+    if size.0 == 0 || size.1 == 0 || size.0 > MAX_GRID || size.1 > MAX_GRID {
+        return Err(WrpError::BadSize(size.0, size.1));
+    }
+    Ok(size)
 }
 
 /// How the load went: the C++ returned 0 / -1 / -2, which SQF still checks.
@@ -53,7 +72,7 @@ impl<'a> Reader<'a> {
     fn bytes(&mut self, n: usize) -> Result<&'a [u8], WrpError> {
         let b = self
             .data
-            .get(self.pos..self.pos + n)
+            .get(self.pos..self.pos.checked_add(n).ok_or(WrpError::Truncated)?)
             .ok_or(WrpError::Truncated)?;
         self.pos += n;
         Ok(b)
@@ -88,7 +107,11 @@ impl<'a> Reader<'a> {
         cell_size: u32,
         offset_x: u32,
         offset_y: u32,
+        depth: u32,
     ) -> Result<bool, WrpError> {
+        if depth > MAX_TREE_DEPTH {
+            return Err(WrpError::Malformed);
+        }
         let mut size = 1u32;
         if block_size != 0 {
             let exp = ((f64::from(block_size).log10() / 2f64.log10()) / 2.0).ceil();
@@ -97,10 +120,22 @@ impl<'a> Reader<'a> {
         let child_size = size / 4;
         let mut flags = self.u16()?;
         for bit in 0..16u32 {
-            let x = offset_x + (bit % 4) * size * bit_length;
-            let y = offset_y + (bit / 4) * size;
+            let x = ((bit % 4) * size)
+                .checked_mul(bit_length)
+                .and_then(|v| v.checked_add(offset_x))
+                .ok_or(WrpError::Malformed)?;
+            let y = ((bit / 4) * size)
+                .checked_add(offset_y)
+                .ok_or(WrpError::Malformed)?;
             if flags & 1 != 0 {
-                if !self.skip_binary_tree_block(bit_length, child_size, cell_size, x, y)? {
+                if !self.skip_binary_tree_block(
+                    bit_length,
+                    child_size,
+                    cell_size,
+                    x,
+                    y,
+                    depth + 1,
+                )? {
                     return Ok(false);
                 }
             } else {
@@ -118,7 +153,7 @@ impl<'a> Reader<'a> {
 
     fn grid_block(&mut self, cell_size: u32) -> Result<(), WrpError> {
         if self.u8()? == 1 {
-            self.skip_binary_tree_block(2, 16, cell_size, 0, 0)?;
+            self.skip_binary_tree_block(2, 16, cell_size, 0, 0, 0)?;
         } else {
             self.u32()?; // fill value
         }
@@ -127,7 +162,7 @@ impl<'a> Reader<'a> {
 
     /// An array of `count` values of `size` bytes, compressed when it's 1024 bytes or more.
     fn compressed(&mut self, count: usize, size: usize, version: u32) -> Result<Vec<u8>, WrpError> {
-        let len = count * size;
+        let len = count.checked_mul(size).ok_or(WrpError::Truncated)?;
         if len < 1024 {
             return Ok(self.bytes(len)?.to_vec());
         }
@@ -159,7 +194,7 @@ impl Landscape {
 
         if &filetype == b"8WVR" {
             let layer_size = (r.u32()?, r.u32()?);
-            let map_size = (r.u32()?, r.u32()?);
+            let map_size = check_size((r.u32()?, r.u32()?))?;
             let cell_size = r.f32()?;
             let count = map_size.0 as usize * map_size.0 as usize;
             let elevations = floats(r.bytes(count * 4)?);
@@ -183,8 +218,8 @@ impl Landscape {
         if version > 24 {
             r.u32()?;
         }
-        let layer_size = (r.u32()?, r.u32()?);
-        let map_size = (r.u32()?, r.u32()?);
+        let layer_size = check_size((r.u32()?, r.u32()?))?;
+        let map_size = check_size((r.u32()?, r.u32()?))?;
         let cell_size = r.f32()?;
         let grid_size = cell_size * layer_size.0 as f32 / map_size.0 as f32;
         let mut landscape = Self {
@@ -203,7 +238,7 @@ impl Landscape {
             r.grid_block(map_size.0)?; // CellEnv
             r.grid_block(map_size.0)?; // CfgEnvSounds
             let peak_count = r.u32()? as usize;
-            let peaks = floats(r.bytes(peak_count * 12)?);
+            let peaks = floats(r.bytes(peak_count.checked_mul(12).ok_or(WrpError::Truncated)?)?);
             l.peaks = peaks.as_chunks::<3>().0.to_vec();
             r.grid_block(layer_size.0)?; // RvmatLayerIndex
             let count = map_size.0 as usize * map_size.1 as usize;
@@ -281,6 +316,41 @@ impl Landscape {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn header(magic: [u8; 4], layer: (u32, u32), map: (u32, u32)) -> Vec<u8> {
+        let mut out = magic.to_vec();
+        out.extend(22u32.to_le_bytes());
+        for v in [layer.0, layer.1, map.0, map.1] {
+            out.extend(v.to_le_bytes());
+        }
+        out.extend(10f32.to_le_bytes());
+        out
+    }
+
+    #[test]
+    fn rejects_empty_or_huge_grids() {
+        for map in [(0, 0), (u32::MAX, u32::MAX), (MAX_GRID + 1, 1)] {
+            let r = Landscape::parse(&header(*b"OPRW", (16, 16), map));
+            assert!(matches!(r, Err(WrpError::BadSize(..))), "{map:?}: {r:?}");
+        }
+        let mut wvr = b"8WVR".to_vec();
+        for v in [16u32, 16, u32::MAX, u32::MAX] {
+            wvr.extend(v.to_le_bytes());
+        }
+        wvr.extend(10f32.to_le_bytes());
+        assert!(matches!(Landscape::parse(&wvr), Err(WrpError::BadSize(..))));
+    }
+
+    #[test]
+    fn endless_grid_tree_is_rejected_not_followed() {
+        // A quad tree whose every node says "has children": recovers flat, no stack overflow.
+        let mut data = header(*b"OPRW", (16, 16), (16, 16));
+        data.push(1);
+        data.extend(std::iter::repeat_n(0xFF, 1 << 20));
+        let l = Landscape::parse(&data).unwrap();
+        assert_eq!(l.result, LoadResult::Recovered);
+        assert_eq!(l.elevations.len(), 256);
+    }
 
     fn landscape(size: u32) -> Landscape {
         Landscape {

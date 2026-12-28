@@ -125,8 +125,14 @@ impl Pbo {
     /// The entry's contents, decompressed.
     pub fn read(&self, r: &mut (impl Read + Seek), entry: &Entry) -> io::Result<Vec<u8>> {
         r.seek(SeekFrom::Start(self.data_start + entry.offset))?;
-        let mut data = vec![0u8; entry.storage_size as usize];
-        r.read_exact(&mut data)?;
+        // Read only what the file holds, rather than allocating the size the header claims.
+        let mut data = Vec::new();
+        r.by_ref()
+            .take(u64::from(entry.storage_size))
+            .read_to_end(&mut data)?;
+        if data.len() != entry.storage_size as usize {
+            return Err(io::ErrorKind::UnexpectedEof.into());
+        }
         if entry.method == METHOD_COMPRESSED && entry.original_size != entry.storage_size {
             let (out, _) = compress::lzss(&data, entry.original_size as usize)
                 .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?;

@@ -154,6 +154,19 @@ static TOTAL: AtomicU32 = AtomicU32::new(0);
 static AREAS: LazyLock<Mutex<HashMap<String, signal_map::Result>>> =
     LazyLock::new(|| Mutex::new(HashMap::new()));
 
+/// Whether `id` is safe as a file name in `userconfig`: SQF builds it as
+/// `<worldName>_<tick>_<sampleSize>_signalmap_<n>`. Anything else (path separators, `..`, a
+/// drive or absolute path) would let a mission write the texture anywhere on disk.
+fn valid_map_id(id: &str) -> bool {
+    !id.is_empty()
+        && id.len() <= 128
+        && !id.starts_with('.')
+        && !id.contains("..")
+        && id
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-' | b'.'))
+}
+
 /// `["signal:map", [index, id, sampleSize, areaStart, areaEnd, txPos, txDir, txHeight,
 /// rxHeight, txAntenna, rxAntenna, frequencyMHz, powerMW, lowerSensitivity,
 /// upperSensitivity, omnidirectional]]`: the signal map debug tool. Computes the area in the
@@ -178,6 +191,11 @@ fn map(
     upper_sensitivity: f32,
     Flag(omnidirectional): Flag,
 ) {
+    if !valid_map_id(&id) {
+        tracing::warn!(id, "signal map id rejected");
+        reply(&ctx, "map", (index, false));
+        return;
+    }
     let area = signal_map::Area {
         start: start.into(),
         end: end.into(),
@@ -381,6 +399,56 @@ mod tests {
         assert_eq!(code, 0);
         assert_eq!(wait(&ext, "process"), "[9,[]]");
         std::fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn map_ids_cannot_leave_userconfig() {
+        for ok in [
+            "Altis_1234_50_signalmap_0",
+            "Stratis_99_12.5_signalmap_3",
+            "a-b",
+        ] {
+            assert!(valid_map_id(ok), "{ok}");
+        }
+        for bad in [
+            "",
+            "..",
+            "../x",
+            r"..\x",
+            r"C:\Windows\x",
+            "/etc/x",
+            "a/b",
+            r"a\b",
+            "a..b",
+            ".hidden",
+            "a b",
+            "a&calc",
+            "a:b",
+            &"a".repeat(129),
+        ] {
+            assert!(!valid_map_id(bad), "{bad}");
+        }
+    }
+
+    #[test]
+    fn map_rejects_a_bad_id() {
+        let ext = ext().testing();
+        let p = "[0,0,0]".to_string();
+        let mut args = vec![
+            "4".to_string(),
+            r#""..\\..\\evil""#.to_string(),
+            "50".into(),
+        ];
+        args.extend([p.clone(), p.clone(), p.clone(), p.clone()]);
+        args.extend(
+            [
+                "1", "1", "\"A\"", "\"B\"", "150", "5000", "-100", "-50", "0",
+            ]
+            .map(String::from),
+        );
+        let (_, code) = ext.call("signal:map", Some(args));
+        assert_eq!(code, 0);
+        assert_eq!(wait(&ext, "map"), "[4,false]");
     }
 
     #[test]

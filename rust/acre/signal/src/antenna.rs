@@ -47,14 +47,17 @@ impl Antenna {
         let total_entries = int(3)?;
         let width = int(4)?;
         let height = int(5)?;
-        let count = width as usize * height as usize * total_entries as usize;
-        if count == 0 {
-            return Err(AntennaError::Invalid);
-        }
+        let count = (width as usize)
+            .checked_mul(height as usize)
+            .and_then(|n| n.checked_mul(total_entries as usize))
+            .filter(|&n| n != 0)
+            .ok_or(AntennaError::Invalid)?;
         let header = 8 * 4;
-        let body = data
-            .get(header..header + count * 8)
+        let end = count
+            .checked_mul(8)
+            .and_then(|n| n.checked_add(header))
             .ok_or(AntennaError::Truncated)?;
+        let body = data.get(header..end).ok_or(AntennaError::Truncated)?;
         // Each entry is {v, h}; only v is used.
         let gain_v = body
             .as_chunks::<8>()
@@ -162,6 +165,19 @@ fn interp(g: f32, g1: f32, g2: f32, d1: f32, d2: f32) -> f32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn huge_grid_sizes_are_rejected() {
+        let mut data = vec![0u8; 64];
+        for (i, v) in [(3, u32::MAX), (4, u32::MAX), (5, u32::MAX)] {
+            data[i * 4..i * 4 + 4].copy_from_slice(&u32::to_le_bytes(v));
+        }
+        assert!(Antenna::parse(&data).is_err());
+        data[12..16].copy_from_slice(&1u32.to_le_bytes());
+        data[16..20].copy_from_slice(&(1u32 << 31).to_le_bytes());
+        data[20..24].copy_from_slice(&(1u32 << 31).to_le_bytes());
+        assert!(Antenna::parse(&data).is_err());
+    }
 
     fn load(name: &str) -> Antenna {
         let path = format!(
