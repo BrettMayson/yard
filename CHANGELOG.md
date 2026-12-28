@@ -6,6 +6,12 @@ All notable changes to YARD are documented in this file. The format is based on 
 
 ## [Unreleased]
 
+## [3.1.3] - 2026-12-28
+
+### Fixed
+
+- The signal map debug tool's file names and terrain, antenna and PBO file reading are checked more strictly.
+
 ## [3.1.2] - 2026-12-20
 
 ### Fixed
