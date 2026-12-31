@@ -6,6 +6,8 @@ All notable changes to YARD are documented in this file. The format is based on 
 
 ## [Unreleased]
 
+## [3.2.0] - 2026-12-31
+
 ### Added
 
 - Descriptions for the *Pre-Mix Global Volume* and *Post-Mix Global Volume* settings.
