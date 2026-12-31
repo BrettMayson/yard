@@ -6,6 +6,10 @@ All notable changes to YARD are documented in this file. The format is based on 
 
 ## [Unreleased]
 
+### Added
+
+- Descriptions for the *Pre-Mix Global Volume* and *Post-Mix Global Volume* settings.
+
 ### Fixed
 
 - AI never heard players speak, whatever **AI Voice Detection** was set to.
