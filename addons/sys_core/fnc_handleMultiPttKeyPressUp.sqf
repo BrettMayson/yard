@@ -38,8 +38,11 @@ DFUNC(doHandleMultiPttKeyPressUp) = {
 
 if (ACRE_ACTIVE_PTTKEY != -2) then {
     ACRE_ACTIVE_PTTKEY = -2;
-    if (ACRE_BROADCASTING_RADIOID != "") then {
-        GVAR(delayReleasePTT_Handle) = [DFUNC(doHandleMultiPttKeyPressUp), ACRE_PTT_RELEASE_DELAY, [ACRE_BROADCASTING_RADIOID, false]] call CBA_fnc_addPerFrameHandler;
+    // Only when this key started a transmission. After a refused press (radio off or in use)
+    // ACRE_BROADCASTING_RADIOID can still hold an earlier radio: a release scheduled for that would
+    // outlive the next press, then cut off every later transmission.
+    if (GVAR(pttKeyDown)) then {
+        GVAR(delayReleasePTT_Handle) = [DFUNC(doHandleMultiPttKeyPressUp), ACRE_PTT_RELEASE_DELAY, [GVAR(pttRadioId), false]] call CBA_fnc_addPerFrameHandler;
     };
 };
 

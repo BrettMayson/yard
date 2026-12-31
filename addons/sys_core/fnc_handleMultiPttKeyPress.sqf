@@ -20,7 +20,7 @@ TRACE_1("got ptt press",_this);
 if (ACRE_IS_SPECTATOR) exitWith { true };
 
 if ( GVAR(pttKeyDown) && {!isNil QGVAR(delayReleasePTT_Handle)} ) then {
-    [[ACRE_BROADCASTING_RADIOID, true]] call DFUNC(doHandleMultiPttKeyPressUp);
+    [[GVAR(pttRadioId), true]] call DFUNC(doHandleMultiPttKeyPressUp);
 } else {
     if (GVAR(pttKeyDown)) exitWith { true };
 };
@@ -61,6 +61,7 @@ if (ACRE_ACTIVE_PTTKEY == -2) then {
                 ACRE_BROADCASTING_RADIOID = _sendRadio;
                 // diag_log text format["ASSIGNED ACRE_BROADCASTING_RADIOID KEYDOWN: %1", ACRE_BROADCASTING_RADIOID];
                 GVAR(pttKeyDown) = true;
+                GVAR(pttRadioId) = _sendRadio;
 
                 private _channel = [_sendRadio, true] call FUNC(getRadioChannelKey);
                 [_sendRadio, SPEAKING_TYPE_RADIO, _sendRadio, [_channel] - [""]] call FUNC(startTransmission);

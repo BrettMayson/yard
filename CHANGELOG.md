@@ -10,6 +10,7 @@ All notable changes to YARD are documented in this file. The format is based on 
 
 - AI never heard players speak, whatever **AI Voice Detection** was set to.
 - `acre_api_fnc_isSpeaking` was always `false` for the local player.
+- Radio push-to-talk could start cutting off after a moment while the key was held, or stay on after it was released, until rejoining. This could happen after pressing the key for a radio that couldn't transmit, e.g. one switched off or in use by someone else.
 
 ## [3.1.3] - 2026-12-28
 
