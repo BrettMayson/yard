@@ -10,12 +10,19 @@ All notable changes to YARD are documented in this file. The format is based on 
 
 - Descriptions for the *Pre-Mix Global Volume* and *Post-Mix Global Volume* settings.
 
+### Changed
+
+- Arma 3 2.20 or later is required, as CBA already does.
+
 ### Fixed
 
 - AI never heard players speak, whatever **AI Voice Detection** was set to.
 - `acre_api_fnc_isSpeaking` was always `false` for the local player.
 - Radio push-to-talk could start cutting off after a moment while the key was held, or stay on after it was released, until rejoining. This could happen after pressing the key for a radio that couldn't transmit, e.g. one switched off or in use by someone else.
 - The *LOS Multipath* signal model (the default) could use the wrong terrain reflections when transmitters of different power were at the same place, and signal could jump when crossing certain lines on the map (from ACRE2).
+- The intercom window stayed open after leaving a vehicle, and then couldn't be opened again (from ACRE2).
+- Spearhead 1944 tanks other than command tanks had no radio (from ACRE2).
+- The example scripts for company radio setup changed the default presets instead of their own (from ACRE2).
 
 ## [3.1.3] - 2026-12-28
 
