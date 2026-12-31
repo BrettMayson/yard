@@ -337,6 +337,42 @@ __Example__
 
 ---
 
+### acre_api_fnc_calculateSignal
+__Description__
+
+Calculates the signal strength between two antennas at any position, without the need for radios.
+The calculation runs in the extension, the result is passed to the callback once it is done.
+All calculations, including those for ongoing transmissions, share one queue. Avoid sending many requests at once.
+A custom signal function (acre_api_fnc_setCustomSignalFunc) is not applied.
+Must be called on a machine with an interface, after the map has been loaded by YARD.
+
+__Parameters__
+
+Index | Description | Datatype(s) | Default Value
+--- | --- | --- | ---
+0 | Frequency in MHz  | NUMBER | 
+1 | Transmitter power in mW  | NUMBER | 
+2 | Transmitting antenna in format [antenna classname, position ASL, direction vector]  | ARRAY | 
+3 | Receiving antenna in format [antenna classname, position ASL, direction vector]  | ARRAY | 
+4 | Callback, executed unscheduled with [signal strength in dBm (-1000 if there is no usable path), callback arguments]  | CODE | 
+5 | Callback arguments  | ANY | []
+6 | Signal model (-1: Current setting, 0: Arcade, 1: LOS Simple, 2: LOS Multipath, 3: Longley-Rice)  | NUMBER | -1
+
+__Return Value__
+
+Description | Datatype(s)
+--- | ---
+Calculation requested  | BOOL
+
+__Example__
+
+```sqf
+[60, 5000, ["ACRE_123CM_VHF_TNC", eyePos player, vectorDir player], ["ACRE_123CM_VHF_TNC", getPosASL hq, vectorDir hq], {params ["_signal", "_args"]; _args params ["_name"]; systemChat format ["%1: %2 dBm", _name, _signal]}, ["HQ"]] call acre_api_fnc_calculateSignal
+```
+
+
+---
+
 ### acre_api_fnc_copyPreset
 __Description__
 

@@ -35,6 +35,16 @@ The provided inputs are a bit lacking as they don't provide the position or any 
 - `acre_sys_signal_fnc_getSignalCore` - This will call YARD's default implementation of the signal calculation in C++, with currently selected signal model. It will return Power and Maximum signal strenth (dBm) which can be further adjusted with custom processing.
 
 
+To calculate the signal between two antennas without radios, e.g. for a relay or a jammer, use [`acre_api_fnc_calculateSignal`](functions-list.md#acre_api_fnc_calculatesignal). The result is passed to a callback, and a custom signal function is not applied to it:
+
+```sqf
+[60, 5000, ["ACRE_123CM_VHF_TNC", eyePos player, vectorDir player], ["ACRE_123CM_VHF_TNC", getPosASL hq, vectorDir hq], {
+    params ["_signal", "_args"];
+    _args params ["_name"];
+    systemChat format ["%1: %2 dBm", _name, _signal];
+}, ["HQ"]] call acre_api_fnc_calculateSignal;
+```
+
 ## Examples
 
 ### Simple calculation
