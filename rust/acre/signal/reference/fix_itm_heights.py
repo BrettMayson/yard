@@ -12,6 +12,10 @@ import sys
 path = pathlib.Path(sys.argv[1])
 source = path.read_text()
 
+# Upstream has the fix since IDI-Systems/acre2#1436.
+if "txHeight" in source:
+    sys.exit(0)
+
 anchor = "    if (useITWOM) {\n"
 heights = """    // ITM expects antenna heights above ground level, transmitter first (the terrain profile runs from tx to rx).
     // Clamped to ITM's valid range: an antenna slightly below the interpolated terrain would otherwise give NaN.

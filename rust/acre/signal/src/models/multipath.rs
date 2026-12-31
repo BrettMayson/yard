@@ -11,78 +11,39 @@ use crate::{map::Map, math::Vec3};
 
 const MAGIC: f32 = 10.0;
 
-/// Peaks near a transmitter position.
-type PeakCache = Option<((f32, f32), Arc<Vec<Vec3>>)>;
+/// Transmitter x and y and search distance, and the peaks for them.
+type PeakCache = Option<((f32, f32, f32), Arc<Vec<Vec3>>)>;
 
 #[derive(Debug)]
 pub struct Multipath {
     map: Arc<Map>,
-    grid_size: i32,
-    buckets: Vec<Vec<Vec3>>,
-    /// Peaks near the last transmitter position. (The C++ appended to this list every time the
-    /// transmitter moved and never cleared it, so results depended on call history.)
+    /// Peaks near the last transmitter.
     cache: Mutex<PeakCache>,
 }
 
 impl Multipath {
     #[must_use]
     pub fn new(map: Arc<Map>) -> Self {
-        let grid_size = (map.size() as f32 * map.cell_size() / 1000.0).ceil() as i32;
-        let mut buckets = vec![Vec::new(); (grid_size * grid_size).max(0) as usize];
-        for peak in &map.peaks {
-            let x = (peak.x / 1000.0).floor() as i32;
-            let y = (peak.y / 1000.0).floor() as i32;
-            if (0..grid_size).contains(&x) && (0..grid_size).contains(&y) {
-                buckets[(x * grid_size + y) as usize].push(*peak);
-            }
-        }
         Self {
             map,
-            grid_size,
-            buckets,
             cache: Mutex::new(None),
         }
     }
 
-    fn peaks_near(&self, x: f32, y: f32, size: i32) -> Arc<Vec<Vec3>> {
+    fn peaks_near(&self, x: f32, y: f32, max_distance: f32) -> Arc<Vec<Vec3>> {
+        let key = (x, y, max_distance);
         let mut cache = self
             .cache
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
-        if let Some((pos, peaks)) = &*cache
-            && *pos == (x, y)
+        if let Some((cached, peaks)) = &*cache
+            && *cached == key
         {
             return peaks.clone();
         }
-        let peaks = Arc::new(self.peaks_spiral(x, y, size, size));
-        *cache = Some(((x, y), peaks.clone()));
+        let peaks = Arc::new(closest_peaks(&self.map.peaks, x, y, max_distance));
+        *cache = Some((key, peaks.clone()));
         peaks
-    }
-
-    /// Peaks in the 1 km buckets around (x, y), nearest first (a square spiral).
-    fn peaks_spiral(&self, pos_x: f32, pos_y: f32, size_x: i32, size_y: i32) -> Vec<Vec3> {
-        let gx = (pos_x / 1000.0).floor() as i32;
-        let gy = (pos_y / 1000.0).floor() as i32;
-        let (mut x, mut y, mut dx, mut dy) = (0i32, 0i32, 0i32, -1i32);
-        let t = size_x.max(size_y);
-        let mut out = Vec::new();
-        for _ in 0..t * t {
-            if -size_x / 2 <= x && x <= size_x / 2 && -size_y / 2 <= y && y <= size_y / 2 {
-                let (bx, by) = (gx + x, gy + y);
-                // The C++ skipped the last row and column too.
-                if bx >= 0 && bx < self.grid_size - 1 && by >= 0 && by < self.grid_size - 1 {
-                    out.extend_from_slice(&self.buckets[(bx * self.grid_size + by) as usize]);
-                }
-            }
-            if x == y || (x < 0 && x == -y) || (x > 0 && x == 1 - y) {
-                let t = dx;
-                dx = -dy;
-                dy = t;
-            }
-            x += dx;
-            y += dy;
-        }
-        out
     }
 
     #[must_use]
@@ -91,11 +52,11 @@ impl Multipath {
         let mut result = Signal::default();
         let tx_power = 10.0 * (link.power / 1000.0).log10() + 30.0;
         let distance = link.tx_pos.distance(link.rx_pos);
-        let mut search_size = (search_distance(link.frequency, link.power) * 2.0 / 1000.0) as i32;
-        if search_size % 2 == 0 {
-            search_size += 1;
-        }
-        let peaks = self.peaks_near(link.tx_pos.x, link.tx_pos.y, search_size);
+        let peaks = self.peaks_near(
+            link.tx_pos.x,
+            link.tx_pos.y,
+            search_distance(link.frequency, link.power),
+        );
 
         let mut signals = Vec::new();
         let mut phases = Vec::new();
@@ -217,6 +178,18 @@ impl Multipath {
     }
 }
 
+/// Peaks within `max_distance` of (x, y), nearest first. Only the first usable ones reflect, so the
+/// order decides which.
+fn closest_peaks(peaks: &[Vec3], x: f32, y: f32, max_distance: f32) -> Vec<Vec3> {
+    let mut near: Vec<(f32, Vec3)> = peaks
+        .iter()
+        .map(|p| (((p.x - x).powi(2) + (p.y - y).powi(2)).sqrt(), *p))
+        .filter(|(d, _)| *d <= max_distance)
+        .collect();
+    near.sort_by(|a, b| a.0.total_cmp(&b.0));
+    near.into_iter().map(|(_, p)| p).collect()
+}
+
 /// How far (in 250 m steps) a transmitter could plausibly reach.
 fn search_distance(frequency: f32, power: f32) -> f32 {
     let tx_power = 10.0 * (power / 1000.0).log10() + 30.0;
@@ -234,4 +207,24 @@ fn search_distance(frequency: f32, power: f32) -> f32 {
 fn phase(path_distance: f32, f_mhz: f32) -> f32 {
     let p = PI * 2.0 * path_distance / (300.0 / f_mhz);
     p % (PI * 2.0) - PI
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn closest_peaks_are_sorted_and_in_range() {
+        // Either side of a 1 km line, the far one listed first.
+        let peaks = [
+            Vec3::new(1900.0, 500.0, 0.0),
+            Vec3::new(1010.0, 500.0, 0.0),
+            Vec3::new(900.0, 500.0, 0.0),
+            Vec3::new(5000.0, 500.0, 0.0),
+        ];
+        let near = closest_peaks(&peaks, 990.0, 500.0, 1000.0);
+        assert_eq!(near, [peaks[1], peaks[2], peaks[0]]);
+        // A weaker transmitter at the same place reaches fewer.
+        assert_eq!(closest_peaks(&peaks, 990.0, 500.0, 50.0), [peaks[1]]);
+    }
 }

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Regenerates ../tests/golden/signal.txt from the original C++ signal code
 # (extensions/src/ACRE2Arma), on a real terrain and the shipped antennas. Needs g++.
-# The C++ is in git history once extensions/ is gone: check out a commit that has it.
+# The C++ isn't in this repository any more: copy extensions/ from ACRE2's master, at or after
+# IDI-Systems/acre2#1448 (LOS Multipath peak selection), into the root first.
 # Usage: ./generate.sh
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -12,7 +13,7 @@ build="$(mktemp -d)"
 trap 'rm -rf "$build"' EXIT
 
 mkdir -p "$build/wrp" "$build/map" "$build/antenna" "$build/models" "$build/pbo"
-cp "$src"/common/{compressed_base.hpp,compressed_base.cpp,vector.hpp,shared.hpp,membuf.hpp,singleton.hpp} "$build/"
+cp "$src"/common/{compressed_base.hpp,compressed_base.cpp,vector.hpp,shared.hpp,membuf.hpp,singleton.hpp,checked_read.hpp} "$build/"
 cp -r "$src/common/glm" "$build/glm"
 cp "$src"/common/wrp/* "$build/wrp/"
 cp "$src"/signal/map/* "$build/map/"
