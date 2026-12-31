@@ -19,13 +19,14 @@
  */
 
 TRACE_1("LOCAL START SPEAKING ENTER",_this);
-params ["", "", "_speakingType", ["_radioId", ""]];
+params ["", "", ["_speakingType", SPEAKING_TYPE_DIRECT], ["_radioId", ""]];
 
 if (!(_speakingType isEqualType 0)) then { _speakingType = parseNumber _speakingType; };
 
 private _onRadio = _speakingType == SPEAKING_TYPE_RADIO;
 
 ACRE_LOCAL_SPEAKING = true;
+GVAR(localSpeakingType) = _speakingType;
 ["acre_startedSpeaking", [acre_player, _onRadio, _radioId, _speakingType]] call CBA_fnc_localEvent; // [unit, speaking type, radio ID]
 
 if (_onRadio) then {

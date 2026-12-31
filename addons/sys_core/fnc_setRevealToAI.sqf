@@ -22,9 +22,7 @@ params [
     ["_var", 0, [0]]
 ];
 
-if (_var == GVAR(revealToAI) && {GVAR(monitorAIHandle) != -1}) exitWith {_var};
-
-GVAR(revealToAI) == _var;
+GVAR(revealToAI) = _var;
 
 if ((GVAR(revealToAI) > 0) && {GVAR(monitorAIHandle) == -1}) then {
     GVAR(monitorAIHandle) = [DFUNC(monitorAiPFH), 0.5, []] call CBA_fnc_addPerFrameHandler;

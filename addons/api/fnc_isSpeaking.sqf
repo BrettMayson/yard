@@ -19,4 +19,5 @@ params [
     ["_unit", objNull, [objNull]]
 ];
 
-_unit in EGVAR(sys_core,speakers)
+// The speakers list only has remote players.
+_unit in EGVAR(sys_core,speakers) || {ACRE_LOCAL_SPEAKING && {_unit == acre_player}}

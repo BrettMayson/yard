@@ -6,6 +6,11 @@ All notable changes to YARD are documented in this file. The format is based on 
 
 ## [Unreleased]
 
+### Fixed
+
+- AI never heard players speak, whatever **AI Voice Detection** was set to.
+- `acre_api_fnc_isSpeaking` was always `false` for the local player.
+
 ## [3.1.3] - 2026-12-28
 
 ### Fixed

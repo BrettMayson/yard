@@ -19,8 +19,8 @@
 //if (time < 10) exitWith {};
 if (!alive acre_player) exitWith {}; // alive returns false for objNull
 if (ACRE_IS_SPECTATOR) exitWith {};
-//if (! ACRE_LOCAL_SPEAKING ) exitWith {};
-if !(acre_player in GVAR(speakers)) exitWith {};
+// We're never in the speakers list ourselves: the voice extension only reports remote speakers there.
+if (!ACRE_LOCAL_SPEAKING || {GVAR(localSpeakingType) == SPEAKING_TYPE_GOD}) exitWith {};
 if (isNil QEGVAR(api,selectableCurveScale)) exitWith {};
 
 //soundFactor is how loud the local player is speaking.
