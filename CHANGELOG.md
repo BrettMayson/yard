@@ -9,6 +9,8 @@ All notable changes to YARD are documented in this file. The format is based on 
 ### Added
 
 - Descriptions for the *Pre-Mix Global Volume* and *Post-Mix Global Volume* settings.
+- **Initial Speech Volume** and **Initial Leader Speech Volume** server settings: the direct speech volume players start a mission with (from ACRE2).
+- **Show Vehicle Info** setting, to hide the bar with intercom and rack status (from ACRE2).
 
 ### Changed
 
